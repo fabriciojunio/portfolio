@@ -6,6 +6,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Menor e correção vão num PR só por ecossistema. Um PR por pacote acumulou
+    # 36 PRs abertos e repetidos até 03/12/2026, cada um com seu deploy.
+    groups:
+      menores-e-correcoes:
+        update-types: ["minor", "patch"]
     cooldown:
       default-days: 7
     commit-message:
@@ -19,6 +24,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      menores-e-correcoes:
+        update-types: ["minor", "patch"]
     cooldown:
       default-days: 7
     commit-message:
