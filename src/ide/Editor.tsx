@@ -10,17 +10,22 @@ const MonacoEditor = lazy(async () => {
   return { default: m.default };
 });
 
+/** O código em texto simples, no mesmo lugar e tamanho, enquanto o editor é baixado. */
+function CodigoSimples({ codigo }: { codigo: string }) {
+  return (
+    <pre className="h-full overflow-auto m-0 pt-4 pl-13 pr-4 font-mono text-[12px] md:text-[13px] leading-[21px] text-[#c4c4c4] whitespace-pre-wrap">
+      {codigo}
+    </pre>
+  );
+}
+
 export default function Editor() {
   const { activeFile } = useIDE();
 
-  // Pré-carrega Monaco em segundo plano depois da primeira pintura,
-  // pra que abrir o primeiro arquivo de código fique instantâneo.
+  // Baixa o editor logo depois da primeira pintura, antes de alguém abrir um arquivo.
   useEffect(() => {
-    const t = setTimeout(() => {
-      import("./monaco-setup");
-      import("@monaco-editor/react");
-    }, 1500);
-    return () => clearTimeout(t);
+    void import("./monaco-setup");
+    void import("@monaco-editor/react");
   }, []);
 
   if (!activeFile) {
@@ -47,18 +52,17 @@ export default function Editor() {
       <div className="flex-1 min-h-0">
         <Suspense
           fallback={
-            <div className="flex items-center justify-center h-full text-[#6b6b6b] font-mono text-[12px]">
-              carregando editor...
-            </div>
+            <CodigoSimples codigo={activeFile.content} />
           }
         >
           <MonacoEditor
             key={activeFile.path}
             height="100%"
             theme={THEME_NAME}
-            language={activeFile.language}
+            language={activeFile.language === "json" ? "javascript" : activeFile.language}
             value={activeFile.content}
             path={activeFile.path}
+            loading={<CodigoSimples codigo={activeFile.content} />}
             beforeMount={(monaco) => defineTheme(monaco)}
             options={{
               readOnly: true,

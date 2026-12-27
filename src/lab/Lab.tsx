@@ -1,7 +1,5 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence } from "motion/react";
+import { useEffect, type MouseEvent } from "react";
 import { MotionProvider } from "../motion/provider";
-import BootScreen from "../ide/BootScreen";
 import Layout from "../ide/Layout";
 import { useIDE } from "../state/useIDE";
 import { aberturaPedida } from "./aberturaPelaUrl";
@@ -24,22 +22,31 @@ function useAberturaPelaUrl(): void {
   }, [open, setRunPanel]);
 }
 
+/**
+ * Quem veio da página inicial volta para ela do jeito que a deixou, na mesma
+ * altura e sem baixar nada de novo. Quem abriu a IDE direto segue o link.
+ */
+function voltar(evento: MouseEvent): void {
+  const veioDaPagina = document.referrer && new URL(document.referrer).origin === location.origin
+    && !new URL(document.referrer).pathname.startsWith("/lab");
+  if (!veioDaPagina || history.length < 2) return;
+  evento.preventDefault();
+  history.back();
+}
+
 export default function Lab() {
-  const [ready, setReady] = useState(false);
   useAberturaPelaUrl();
 
   return (
     <MotionProvider>
       <a
         href="/"
+        onClick={voltar}
         className="fixed top-1.5 right-4 z-70 text-[11px] font-mono font-semibold text-black bg-[#0fb457] hover:bg-white px-2.5 py-1.5"
       >
         ← voltar ao portfólio
       </a>
       <Layout />
-      <AnimatePresence>
-        {!ready && <BootScreen onDone={() => setReady(true)} />}
-      </AnimatePresence>
     </MotionProvider>
   );
 }

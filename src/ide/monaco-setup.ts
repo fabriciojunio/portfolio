@@ -1,32 +1,25 @@
-// Mantém o Monaco rodando 100% local (sem CDN), pra que a CSP
-// estrita continue funcionando.
+// Monaco servido pelo próprio site, sem CDN, para a CSP continuar estrita.
 //
-// Importamos APENAS o editor.worker — o portfolio é read-only,
-// não precisamos do TS/JSON worker (que pesam 6 MB juntos só
-// pra IntelliSense). Syntax highlighting é feito pelo worker
-// principal, sem precisar dos demais.
+// Entra só o que a IDE usa: o núcleo do editor, a busca, dobrar blocos e a
+// coloração das linguagens dos projetos. O pacote inteiro tem mais de oitenta
+// linguagens e os serviços de TypeScript, JSON, CSS e HTML, que servem para
+// escrever código. Aqui ele só é lido.
 
 import { loader } from "@monaco-editor/react";
-import * as monaco from "monaco-editor";
-
+import * as monaco from "monaco-editor/esm/vs/editor/editor.api";
+import "monaco-editor/esm/vs/editor/contrib/find/browser/findController";
+import "monaco-editor/esm/vs/editor/contrib/folding/browser/folding";
+import "monaco-editor/esm/vs/editor/contrib/bracketMatching/browser/bracketMatching";
+import "monaco-editor/esm/vs/basic-languages/csharp/csharp.contribution";
+import "monaco-editor/esm/vs/basic-languages/go/go.contribution";
+import "monaco-editor/esm/vs/basic-languages/java/java.contribution";
+import "monaco-editor/esm/vs/basic-languages/javascript/javascript.contribution";
+import "monaco-editor/esm/vs/basic-languages/python/python.contribution";
+import "monaco-editor/esm/vs/basic-languages/typescript/typescript.contribution";
+import "monaco-editor/esm/vs/basic-languages/yaml/yaml.contribution";
 import editorWorker from "monaco-editor/esm/vs/editor/editor.worker?worker";
 
-const env: monaco.Environment = {
-  getWorker() {
-    return new editorWorker();
-  },
-};
+const ambiente: monaco.Environment = { getWorker: () => new editorWorker() };
+Object.assign(self, { MonacoEnvironment: ambiente });
 
-(self as unknown as { MonacoEnvironment: monaco.Environment }).MonacoEnvironment = env;
-
-// Desliga validação de tipos/sintaxe — só queremos exibir código.
-monaco.languages.typescript.javascriptDefaults.setDiagnosticsOptions({
-  noSemanticValidation: true,
-  noSyntaxValidation: true,
-});
-monaco.languages.typescript.typescriptDefaults.setDiagnosticsOptions({
-  noSemanticValidation: true,
-  noSyntaxValidation: true,
-});
-
-loader.config({ monaco });
+loader.config({ monaco: monaco as unknown as Parameters<typeof loader.config>[0]["monaco"] });
