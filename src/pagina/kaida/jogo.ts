@@ -88,7 +88,8 @@ export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: T
     const acao = TECLAS[evento.code];
     if (!acao || evento.target !== tela) return;
     evento.preventDefault();
-    if (!evento.repeat) apertar(acao);
+    // A repetição só conta se a tecla já vinha apertada de antes de o jogo carregar.
+    if (!apertadas.has(acao)) apertar(acao);
   }, { signal });
   area.addEventListener("keyup", (evento) => {
     const acao = TECLAS[evento.code];

@@ -119,20 +119,24 @@ test("o Kaida só é baixado ao apertar Jogar, e anda com o teclado", async ({ p
 });
 
 test("a Kaida golpeia com J e com o clique do mouse, e o javali cai", async ({ page, isMobile }) => {
+  test.slow();
   test.skip(isMobile, "no celular o golpe é pelo botão");
   await page.goto("/");
   await page.getByRole("button", { name: "Jogar" }).click();
   const tela = page.locator("#jogo canvas");
   const aviso = page.locator("#jogo [data-aviso]");
+  await expect(tela).toBeFocused();
+  // Anda golpeando até acertar: contar segundos falharia em máquina lenta.
   await page.keyboard.down("ArrowRight");
-  await expect(aviso).toHaveText(/Você lembrou do impulso/, { timeout: 8000 });
-  await page.waitForTimeout(1300);
+  await expect(async () => {
+    await tela.click();
+    await expect(aviso).toHaveText(/Acertou o javali|Javali derrotado/, { timeout: 100 });
+  }).toPass({ timeout: 60_000, intervals: [500] });
   await page.keyboard.up("ArrowRight");
   await expect(async () => {
     await page.keyboard.press("KeyJ");
-    await tela.click();
-    await expect(aviso).toHaveText(/Acertou o javali|Javali derrotado/, { timeout: 150 });
-  }).toPass({ timeout: 15000 });
+    await expect(aviso).toHaveText(/Javali derrotado/, { timeout: 100 });
+  }).toPass({ timeout: 20_000, intervals: [50] });
 });
 
 test("página e IDE levam uma à outra", async ({ page }) => {
