@@ -1,5 +1,5 @@
 import folha from "./folha.json";
-import { ALTURA, LARGURA, MAPA, PISO, type Javali, type Mundo } from "./mundo";
+import { ALTURA, LARGURA, MAPA, PISO, VIDA_DO_JAVALI, type Javali, type Mundo } from "./mundo";
 
 /** Pixels por tile na arte original. A tela é desenhada nesse tamanho e ampliada pelo CSS. */
 export const TILE = 16;
@@ -122,6 +122,17 @@ export class Desenho {
         : j.fase === "rondando" ? "javaliAndando" : "javaliParado";
     const quadro = Math.floor(this.tempo * (j.fase === "investindo" ? 14 : 8)) % folha[peca][4];
     this.peca(peca, j.x, PISO, { quadro, espelhado: j.lado > 0 });
+    if (j.vida < VIDA_DO_JAVALI && j.vida > 0) this.vidaDoJavali(j);
+  }
+
+  /** Depois do primeiro golpe, mostra quantos ainda faltam. */
+  private vidaDoJavali(j: Javali): void {
+    const px = Math.round((j.x - this.camera.x) * TILE) - VIDA_DO_JAVALI * 4;
+    const py = Math.round(this.tela.height - (PISO + 2.1 - this.camera.y) * TILE);
+    for (let i = 0; i < VIDA_DO_JAVALI; i++) {
+      this.c.fillStyle = i < j.vida ? "#f03a3f" : "#383838";
+      this.c.fillRect(px + i * 8, py, 6, 3);
+    }
   }
 
   private vagalumes(): void {

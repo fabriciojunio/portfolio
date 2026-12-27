@@ -46,6 +46,8 @@ const CORTE_DO_PULO = 0.45;
 const QUEDA_MAXIMA = 24;
 const TOLERANCIA_DA_BORDA_S = 0.11;
 const PULO_ADIANTADO_S = 0.13;
+/** Um golpe pedido no meio de outro, ou enquanto ela está ferida, sai logo em seguida. */
+const GOLPE_ADIANTADO_S = 0.3;
 const IMPULSO = { velocidade: 19, duracao: 0.17, espera: 0.4 };
 const GOLPE = { duracao: 0.28, acerta: 0.1, largura: 2.7, altura: 3.51, frente: 1.5, meio: 1.4 };
 const EMPURRAO = 10;
@@ -58,6 +60,7 @@ const JAVALI = {
   vida: 3, passo: 2.2, visao: 5.5, alcance: 1.2, espera: 1.1,
   aviso: 0.45, investida: 8.5, duracao: 0.9, tonto: 0.8, meiaLargura: 1.1, altura: 1.5,
 };
+export const VIDA_DO_JAVALI = JAVALI.vida;
 const LAJE = { velocidade: 2, duracao: 5, meiaLargura: 1.5, gravidade: 24.5, volta: 2.5 };
 
 export interface Comandos {
@@ -70,7 +73,7 @@ export interface Comandos {
 
 export type EstadoDaKaida = "parada" | "corrida" | "pulo" | "queda" | "impulso" | "golpe" | "ferida" | "morta";
 export type FaseDoJavali = "rondando" | "avisando" | "investindo" | "tonto";
-export type Evento = "moeda" | "impulso" | "fragmento" | "vida" | "descanso" | "ferida" | "golpe" | "chegou" | "morreu";
+export type Evento = "moeda" | "impulso" | "fragmento" | "vida" | "descanso" | "ferida" | "golpe" | "acertou" | "derrotou" | "chegou" | "morreu";
 
 export interface Javali { x: number; lado: 1 | -1; vida: number; fase: FaseDoJavali; tempo: number; vx: number; ataque: number; ferido: number }
 interface Item { x: number; y: number; tipo: "moeda" | "impulso" | "fragmento" | "vida"; pego: boolean }
@@ -105,6 +108,7 @@ export class Mundo {
   private retorno = procurar("P", (x) => x)[0];
   private borda = 0;
   private adiantado = 0;
+  private golpePedido = 0;
   private esperaDoImpulso = 0;
   private ignoraPlataforma = 0;
   private acertou = false;
@@ -150,6 +154,7 @@ export class Mundo {
     k.invulneravel = Math.max(0, k.invulneravel - PASSO);
     this.borda = k.noChao ? TOLERANCIA_DA_BORDA_S : Math.max(0, this.borda - PASSO);
     this.adiantado = apertou("pular") ? PULO_ADIANTADO_S : Math.max(0, this.adiantado - PASSO);
+    this.golpePedido = apertou("golpear") ? GOLPE_ADIANTADO_S : Math.max(0, this.golpePedido - PASSO);
     this.esperaDoImpulso = Math.max(0, this.esperaDoImpulso - PASSO);
     this.ignoraPlataforma = Math.max(0, this.ignoraPlataforma - PASSO);
 
@@ -169,7 +174,8 @@ export class Mundo {
     if (k.estado === "golpe") {
       if (!this.acertou && k.tempo >= GOLPE.acerta) this.golpear();
       if (k.tempo >= GOLPE.duracao) this.trocar("queda");
-    } else if (apertou("golpear")) {
+    } else if (this.golpePedido > 0) {
+      this.golpePedido = 0;
       this.acertou = false;
       this.trocar("golpe");
       this.eventos.push("golpe");
@@ -251,6 +257,7 @@ export class Mundo {
       if (!perto || !naAltura || javali.vida <= 0) continue;
       javali.vida -= 1;
       javali.ferido = 0.3;
+      this.eventos.push(javali.vida > 0 ? "acertou" : "derrotou");
       if (javali.fase === "investindo" || javali.vida <= 0) {
         javali.fase = "tonto";
         javali.tempo = JAVALI.tonto;
