@@ -11,7 +11,9 @@ const escapar = (texto) =>
 
 export function montarPagina(modelo, textos, idioma) {
   const atual = { atualPt: "pt", atualEn: "en", atualEs: "es" };
-  return modelo.replace(/\{\{(\w+)\}\}/g, (_, chave) => {
+  // Projeto, demonstração e código abrem em outra aba, e a pessoa não perde o lugar na página.
+  const comAbas = modelo.replace(/<a (?=href="(?:https:|\/lab\?))/g, '<a target="_blank" rel="noopener" ');
+  return comAbas.replace(/\{\{(\w+)\}\}/g, (_, chave) => {
     if (chave in atual) return atual[chave] === idioma ? ' aria-current="true"' : "";
     if (!(chave in textos)) throw new Error(`Falta o texto "${chave}" em ${idioma}.json`);
     return escapar(textos[chave]);

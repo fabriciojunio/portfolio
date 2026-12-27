@@ -98,14 +98,10 @@ test("as demonstrações respondem", async ({ page }) => {
   await expect(page.locator("#nivel")).toContainText("Corrigir em 7 dias");
 });
 
-test("o Kaida só é baixado ao apertar Jogar, e anda com o teclado", async ({ page }) => {
+test("o Kaida abre na hora ao apertar Jogar, e anda com o teclado", async ({ page }) => {
   const erros = errosDaPagina(page);
-  const pedidos: string[] = [];
-  page.on("request", (r) => pedidos.push(r.url()));
   await page.goto("/");
   await rolarTudo(page);
-  expect(pedidos.filter((u) => u.includes("kaida-folha"))).toEqual([]);
-
   await page.getByRole("button", { name: "Jogar" }).click();
   const jogo = page.locator("#jogo");
   await expect(jogo.locator("[data-placar]")).toHaveText(/Vida 5\/5\s+Moedas 0\/54/);
@@ -116,6 +112,50 @@ test("o Kaida só é baixado ao apertar Jogar, e anda com o teclado", async ({ p
   await page.keyboard.press("Escape");
   await expect(jogo.locator("canvas")).not.toBeFocused();
   expect(erros).toEqual([]);
+});
+
+test("com a rede travada, Jogar avisa que está carregando e o jogo abre depois", async ({ page }) => {
+  let pedidos = 0;
+  await page.route(/kaida-folha/, async (rota) => {
+    pedidos += 1;
+    if (pedidos > 1) await rota.continue(); // o primeiro pedido nunca responde
+  });
+  await page.goto("/");
+  await page.locator("#jogar").click();
+  await expect(page.locator("#jogar")).toHaveText("Carregando o jogo");
+  await expect(page.locator("#jogo canvas")).toBeFocused({ timeout: 15000 });
+});
+
+test("no celular os botões ficam parados e na tela, em pé e deitado", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "só no toque");
+  await page.goto("/");
+  await page.locator("#jogar").tap();
+  const andar = page.locator("[data-acao=direita]");
+  await expect(andar).toBeInViewport({ ratio: 1 });
+  const antes = await andar.boundingBox();
+  await andar.dispatchEvent("pointerdown", { pointerType: "touch" });
+  await expect(page.locator("[data-aviso]")).toHaveText(/botão Impulso no celular/, { timeout: 15000 });
+  await andar.dispatchEvent("pointerup", { pointerType: "touch" });
+  expect(await andar.boundingBox()).toEqual(antes);
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.locator("#jogo").evaluate((e) => e.scrollIntoView({ behavior: "instant" }));
+  for (const acao of ["esquerda", "direita", "golpear", "impulso", "pular"]) await expect(page.locator(`[data-acao=${acao}]`)).toBeInViewport({ ratio: 1 });
+});
+
+test("o jogo pausa quando sai da tela e continua de onde parou", async ({ page, isMobile }) => {
+  test.skip(isMobile, "a mesma regra vale para os dois");
+  await page.goto("/");
+  await page.locator("#jogar").click();
+  const quadro = () => page.locator("#jogo canvas").evaluate((c: HTMLCanvasElement) => c.toDataURL().length + c.toDataURL().slice(-4000));
+  await page.waitForTimeout(400);
+  const andando = await quadro();
+  await page.waitForTimeout(600);
+  expect(await quadro()).not.toEqual(andando);
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForTimeout(400);
+  const parado = await quadro();
+  await page.waitForTimeout(900);
+  expect(await quadro()).toEqual(parado);
 });
 
 test("a Kaida golpeia com J e com o clique do mouse, e o javali cai", async ({ page, isMobile }) => {
@@ -139,16 +179,19 @@ test("a Kaida golpeia com J e com o clique do mouse, e o javali cai", async ({ p
   }).toPass({ timeout: 20_000, intervals: [50] });
 });
 
-test("página e IDE levam uma à outra", async ({ page }) => {
+test("página e IDE levam uma à outra", async ({ page, context }) => {
   await page.goto("/");
+  const nova = context.waitForEvent("page");
   await page.locator('a[href*="brecha.java"]').click();
-  await expect(page).toHaveURL(/\/lab\?arquivo=/);
-  await expect(page.locator(".monaco-editor")).toBeVisible();
-  const detalhes = page.getByRole("button", { name: "Detalhes do projeto" });
+  const ide = await nova;
+  await expect(ide).toHaveURL(/\/lab\?arquivo=/);
+  await expect(ide.locator(".monaco-editor")).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  const detalhes = ide.getByRole("button", { name: "Detalhes do projeto" });
   if (await detalhes.isVisible()) await detalhes.click();
-  await page.getByRole("link", { name: "ver no portfólio" }).click();
-  await expect(page).toHaveURL(/\/#brecha$/);
-  await expect(page.locator("#brecha")).toBeInViewport();
+  await ide.getByRole("link", { name: "ver no portfólio" }).click();
+  await expect(ide).toHaveURL(/\/#brecha$/);
+  await expect(ide.locator("#brecha")).toBeInViewport();
 });
 
 test("a IDE mostra só os projetos principais", async ({ page, isMobile }) => {

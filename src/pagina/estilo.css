@@ -155,12 +155,20 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:40px;m
 .jogando .jogo-tela canvas{display:block}
 .jogo-tela .btn{background:var(--verde);min-width:180px;min-height:60px;font-size:20px;position:relative}
 .placar{position:absolute;left:12px;top:10px;font:600 13px/1.4 var(--codigo);white-space:pre;text-shadow:0 1px 0 #000,0 0 6px #000;pointer-events:none}
+.jogo{position:relative;scroll-margin-top:8px}
+.com-toque{display:none}
 .jogo-aviso{margin-top:12px;color:#d0d0d0;font-size:15px;min-height:3em}
 .botoes{display:none;justify-content:space-between;gap:12px;user-select:none;-webkit-user-select:none}
 .botoes span{display:flex;gap:6px}
 .botoes button{min-width:52px;min-height:56px;padding:0 10px;border:0;background:var(--linha);color:#fff;font-weight:700;font-size:15px;touch-action:none}
 .botoes button:active{background:var(--verde);color:#000}
-@media(hover:none) and (pointer:coarse){.jogando .botoes{display:flex}}
+.botoes [data-acao=esquerda],.botoes [data-acao=direita]{min-width:64px}
+@media(hover:none) and (pointer:coarse){.jogando .botoes{display:flex;margin-top:10px}.com-teclado{display:none}.com-toque{display:inline}.jogo-aviso{min-height:4.7em}
+.jogo-tela canvas,.botoes{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}}
+/* Celular deitado: o jogo ocupa a tela e os botões ficam por cima dele. */
+@media(hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:520px){.kaida.faixa .par.inv{grid-template-columns:minmax(0,1fr)}
+.jogando .jogo-tela{aspect-ratio:auto;height:calc(100svh - 88px)}
+.jogando .botoes{position:absolute;left:12px;right:12px;top:calc(100svh - 88px - 66px);margin:0}.botoes button{background:rgb(0 0 0/.62);border:1px solid rgb(255 255 255/.45)}}
 
 .historia{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:32px 64px;align-items:start}
 .retrato{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}

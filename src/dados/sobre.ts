@@ -21,6 +21,6 @@ export const STACK = [
   { grupo: "front-end e mobile", itens: ["React", "TypeScript", "JavaScript", "Next.js", "React Native"] },
   { grupo: "dados", itens: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "SQLite", "SQL"] },
   { grupo: "nuvem e entrega", itens: ["Docker", "Kubernetes", "Terraform", "AWS", "GitHub Actions", "GitLab CI", "SonarQube"] },
-  { grupo: "testes", itens: ["JUnit", "Testcontainers", "Vitest", "Playwright", "pytest", "k6"] },
+  { grupo: "testes", itens: ["JUnit", "Vitest", "Playwright", "pytest", "k6"] },
   { grupo: "segurança", itens: ["OWASP Top 10", "Modelo de ameaças", "Semgrep", "CodeQL", "OWASP ZAP", "Burp Suite", "Keycloak", "LGPD"] },
 ];
