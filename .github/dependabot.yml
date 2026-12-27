@@ -1,4 +1,6 @@
 version: 2
+# Limite zero: atualização de rotina entra pela homologação, em lote e com a
+# suíte inteira. Correção de vulnerabilidade não usa este limite e continua vindo.
 updates:
   # Versão nova só é proposta depois de 7 dias, quando um pacote comprometido
   # costuma já ter sido retirado do repositório público.
@@ -6,6 +8,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 0
     # Menor e correção vão num PR só por ecossistema. Um PR por pacote acumulou
     # 36 PRs abertos e repetidos até 03/12/2026, cada um com seu deploy.
     groups:
@@ -24,6 +27,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 0
     groups:
       menores-e-correcoes:
         update-types: ["minor", "patch"]
