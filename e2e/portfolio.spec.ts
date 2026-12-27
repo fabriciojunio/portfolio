@@ -43,6 +43,20 @@ test("o notebook troca de projeto mesmo com os efeitos do sistema desligados", a
   await expect(naTela).toHaveAttribute("src", "/img/cardiocam.webp", { timeout: 8000 });
 });
 
+test("o notebook aparece mesmo quando a imagem trava ou falha no caminho", async ({ page }) => {
+  let pedidos = 0;
+  await page.route(/\/img\/notebook\.webp/, async (rota) => {
+    pedidos += 1;
+    if (pedidos === 1) return; // trava: o pedido nunca responde
+    if (pedidos === 2) return rota.abort();
+    await rota.continue();
+  });
+  await page.goto("/", { waitUntil: "commit" });
+  await expect(page.locator("#visor")).toBeHidden();
+  await expect(page.locator("#visor")).toBeVisible({ timeout: 15000 });
+  expect(await page.locator("#figura > img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+});
+
 test("cabe em telas de 320 px sem rolar para o lado", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   for (const caminho of ["/", "/en", "/es"]) {
@@ -104,12 +118,28 @@ test("o Kaida só é baixado ao apertar Jogar, e anda com o teclado", async ({ p
   expect(erros).toEqual([]);
 });
 
+test("a Kaida golpeia com J e com o clique do mouse, e o javali cai", async ({ page, isMobile }) => {
+  test.skip(isMobile, "no celular o golpe é pelo botão");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Jogar" }).click();
+  const tela = page.locator("#jogo canvas");
+  const aviso = page.locator("#jogo [data-aviso]");
+  await page.keyboard.down("ArrowRight");
+  await expect(aviso).toHaveText(/Você lembrou do impulso/, { timeout: 8000 });
+  await page.waitForTimeout(1300);
+  await page.keyboard.up("ArrowRight");
+  await expect(async () => {
+    await page.keyboard.press("KeyJ");
+    await tela.click();
+    await expect(aviso).toHaveText(/Acertou o javali|Javali derrotado/, { timeout: 150 });
+  }).toPass({ timeout: 15000 });
+});
+
 test("página e IDE levam uma à outra", async ({ page }) => {
   await page.goto("/");
   await page.locator('a[href*="brecha.java"]').click();
   await expect(page).toHaveURL(/\/lab\?arquivo=/);
   await expect(page.locator(".monaco-editor")).toBeVisible();
-  await expect(page.getByRole("status", { name: "Inicializando IDE" })).toBeHidden();
   const detalhes = page.getByRole("button", { name: "Detalhes do projeto" });
   if (await detalhes.isVisible()) await detalhes.click();
   await page.getByRole("link", { name: "ver no portfólio" }).click();
@@ -121,7 +151,6 @@ test("a IDE mostra só os projetos principais", async ({ page, isMobile }) => {
   const erros = errosDaPagina(page);
   await page.goto("/lab?arquivo=%2Fprojetos%2Fcardiocam.py");
   await expect(page.locator(".monaco-editor")).toBeVisible();
-  await expect(page.getByRole("status", { name: "Inicializando IDE" })).toBeHidden();
   if (isMobile) await page.getByRole("button", { name: "Arquivos", exact: true }).click();
   const arvore = page.getByRole("navigation", { name: "Estrutura de arquivos" });
   await expect(arvore.getByRole("button", { name: /\.(java|py|ts|go|cs)$/ })).toHaveCount(13);

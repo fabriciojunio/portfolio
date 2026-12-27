@@ -10,8 +10,9 @@ await pagina.goto(ENDERECO, { waitUntil: "networkidle" });
 await pagina.addStyleTag({
   content: `
     .topo, .fatos, .ident .passos, .ident > p:not(.cargo) { display: none !important }
-    .capa { min-height: 630px; height: 630px; padding: 0 }
-    #nome { top: 44px; height: 300px }
+    .capa { --nome: 300px; min-height: 630px; height: 630px; padding: 0 }
+    #nome { top: 44px }
+    .capa-pe { top: 370px }
     .figura { width: 450px; right: 40px; bottom: 6px }
     .ident { max-width: 460px }
     .ident .sob { font-size: 132px }
