@@ -141,10 +141,10 @@ describe("percurso", () => {
     expect(mundo.kaida.estado).toBe("impulso");
   });
 
-  it("dá para chegar ao fim da região com os javalis no caminho", () => {
+  it("dá para atravessar a região com os javalis no caminho, e a beirada não encerra nem reinicia", () => {
     const mundo = new Mundo();
     const eventos: Evento[] = [];
-    for (let i = 0; i < 90 / PASSO && !mundo.terminou; i++) {
+    for (let i = 0; i < 90 / PASSO && !eventos.includes("beirada"); i++) {
       const k = mundo.kaida;
       const perto = mundo.javalis.find((j) => j.vida > 0 && Math.abs(j.x - k.x) < 4);
       eventos.push(...mundo.passo({
@@ -154,7 +154,40 @@ describe("percurso", () => {
       }));
       if (k.estado === "morta" && k.tempo > 1) mundo.recomecar();
     }
-    expect(eventos).toContain("chegou");
-    expect(mundo.moedas).toBeGreaterThan(0);
+    expect(eventos).toContain("beirada");
+    const { moedas } = mundo;
+    expect(moedas).toBeGreaterThan(0);
+    const x = mundo.kaida.x;
+    rodar(mundo, 0.5, { golpear: true });
+    rodar(mundo, 1, { x: -1 });
+    expect(mundo.kaida.x).toBeLessThan(x - 3);
+    expect(mundo.moedas).toBeGreaterThanOrEqual(moedas);
+  });
+
+  it("vence quem pega todas as moedas, uma vez só, e continua jogando", () => {
+    const mundo = semJavalis();
+    const eventos: Evento[] = [];
+    for (const item of mundo.itens.filter((i) => i.tipo === "moeda")) {
+      expect(mundo.venceu).toBe(false);
+      Object.assign(mundo.kaida, { x: item.x, y: item.y - 0.6, vy: 0 });
+      eventos.push(...mundo.passo(NADA));
+    }
+    eventos.push(...rodar(mundo, 1, { x: 1 }));
+    expect(mundo.moedas).toBe(mundo.totalDeMoedas);
+    expect(eventos.filter((e) => e === "venceu")).toHaveLength(1);
+  });
+
+  it("toda moeda fica sobre um piso que o pulo alcança", () => {
+    const pisos = MAPA.flatMap((texto, linha) =>
+      [...texto.matchAll(/=+/g)].map((m) => ({ de: m.index, ate: m.index + m[0].length, y: MAPA.length - linha })));
+    const alcancados = [{ de: 0, ate: MAPA[0].length, y: PISO }];
+    for (let mudou = true; mudou;) {
+      mudou = false;
+      for (const p of pisos.filter((q) => !alcancados.includes(q))) {
+        const vem = alcancados.some((a) => p.y - a.y <= 3.7 && p.de - a.ate < 3 && a.de - p.ate < 3);
+        if (vem) mudou = alcancados.push(p) > 0;
+      }
+    }
+    expect(alcancados).toHaveLength(pisos.length + 1);
   });
 });

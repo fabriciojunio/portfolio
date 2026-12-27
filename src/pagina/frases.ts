@@ -16,6 +16,7 @@ export interface Frases {
   pulsoFraco: string;
   copiado: string;
   copieAcima: string;
+  jogoCarregando: string;
   jogoVida: string;
   jogoMoedas: string;
   jogo: Partial<Record<Evento, string>>;
@@ -43,10 +44,11 @@ const pt: Frases = {
   pulsoFraco: "Pouca luz. Prefiro não mostrar número.",
   copiado: "E-mail copiado",
   copieAcima: "Selecione o e-mail abaixo",
+  jogoCarregando: "Carregando o jogo",
   jogoVida: "Vida",
   jogoMoedas: "Moedas",
   jogo: {
-    impulso: "Você lembrou do impulso. Aperte Shift para atravessar.",
+    impulso: "Você lembrou do impulso: Shift no teclado ou o botão Impulso no celular.",
     fragmento: "Um pedaço da memória de Kaida.",
     vida: "Sua vida aumentou.",
     descanso: "Descansou. Se cair, volta para cá.",
@@ -54,7 +56,8 @@ const pt: Frases = {
     acertou: "Acertou o javali.",
     derrotou: "Javali derrotado.",
     morreu: "Kaida caiu. Voltando ao último descanso.",
-    chegou: "Você atravessou a Orla. O resto do vale está no jogo completo. J recomeça.",
+    beirada: "O caminho acaba aqui. Volte e pegue as moedas que faltam.",
+    venceu: "Você pegou todas as moedas e venceu! O resto do vale está no jogo completo. No teclado, R joga de novo.",
   },
 };
 
@@ -80,10 +83,11 @@ const en: Frases = {
   pulsoFraco: "Too dark. I would rather not show a number.",
   copiado: "E-mail copied",
   copieAcima: "Select the e-mail below",
+  jogoCarregando: "Loading the game",
   jogoVida: "Health",
   jogoMoedas: "Coins",
   jogo: {
-    impulso: "You remembered the dash. Press Shift to get across.",
+    impulso: "You remembered the dash: Shift on a keyboard or the Dash button on a phone.",
     fragmento: "A piece of Kaida's memory.",
     vida: "Your health went up.",
     descanso: "You rested. If you fall, you come back here.",
@@ -91,7 +95,8 @@ const en: Frases = {
     acertou: "You hit the boar.",
     derrotou: "Boar defeated.",
     morreu: "Kaida fell. Going back to the last rest.",
-    chegou: "You crossed the Orla. The rest of the valley is in the full game. J starts over.",
+    beirada: "The path ends here. Go back and collect the coins you missed.",
+    venceu: "You got every coin and won! The rest of the valley is in the full game. On a keyboard, R plays again.",
   },
 };
 
@@ -117,10 +122,11 @@ const es: Frases = {
   pulsoFraco: "Poca luz. Prefiero no mostrar un número.",
   copiado: "Correo copiado",
   copieAcima: "Selecciona el correo de abajo",
+  jogoCarregando: "Cargando el juego",
   jogoVida: "Vida",
   jogoMoedas: "Monedas",
   jogo: {
-    impulso: "Recordaste el impulso. Pulsa Shift para cruzar.",
+    impulso: "Recordaste el impulso: Shift en el teclado o el botón Impulso en el celular.",
     fragmento: "Un pedazo de la memoria de Kaida.",
     vida: "Tu vida aumentó.",
     descanso: "Descansaste. Si caes, vuelves aquí.",
@@ -128,7 +134,8 @@ const es: Frases = {
     acertou: "Golpeaste al jabalí.",
     derrotou: "Jabalí derrotado.",
     morreu: "Kaida cayó. Volviendo al último descanso.",
-    chegou: "Cruzaste la Orla. El resto del valle está en el juego completo. J vuelve a empezar.",
+    beirada: "El camino termina aquí. Vuelve y recoge las monedas que faltan.",
+    venceu: "¡Recogiste todas las monedas y ganaste! El resto del valle está en el juego completo. En el teclado, R juega de nuevo.",
   },
 };
 

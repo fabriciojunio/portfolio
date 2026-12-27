@@ -1,11 +1,13 @@
 import { cor, porId, semMovimento } from "./comum";
 import { desenharResultados, ligarBanco, ligarFilaDeVisitas, ligarPedidos, ligarPrioridade, ligarPulso } from "./demonstracoes";
 import { frasesDoIdioma } from "./frases";
-import { ligarNotebook, montarFatias } from "./imagens";
+import { insistir, ligarNotebook, montarFatias } from "./imagens";
+import { iniciarJogo } from "./kaida/jogo";
 import { Letreiro } from "./letreiro";
 
 const EMAIL = "junioad555@gmail.com";
 const AVISO_MS = 2200;
+const DESISTENCIA_DO_JOGO_MS = 60_000;
 const f = frasesDoIdioma(document.documentElement.lang);
 
 function ligarVale(): void {
@@ -33,21 +35,46 @@ function ligarVale(): void {
   correr();
 }
 
-/** O jogo só é baixado quando alguém aperta Jogar. */
+/** O código do jogo já vem com a página. A arte chega quando a seção se aproxima da tela. */
 function ligarJogo(): void {
   const botao = porId<HTMLButtonElement>("jogar");
-  botao.addEventListener("click", async () => {
-    botao.disabled = true;
-    const arte = new Image();
+  const area = porId("jogo");
+  const arte = new Image();
+  const original = botao.textContent;
+  let pronta = false;
+  let pedido = false;
+  const abrir = () => {
+    area.classList.add("jogando");
+    iniciarJogo(area, arte, { mensagens: f.jogo, vida: f.jogoVida, moedas: f.jogoMoedas });
+    botao.remove();
+    if (matchMedia("(pointer: coarse)").matches) area.scrollIntoView({ block: "start" });
+  };
+  const baixar = () => {
+    if (arte.src) return;
     arte.src = "/img/kaida-folha.webp";
-    try {
-      const [{ iniciarJogo }] = await Promise.all([import("./kaida/jogo"), arte.decode()]);
-      porId("jogo").classList.add("jogando");
-      iniciarJogo(porId("jogo"), arte, { mensagens: f.jogo, vida: f.jogoVida, moedas: f.jogoMoedas });
-      botao.remove();
-    } catch {
+    insistir(arte, () => {
+      pronta = true;
+      if (pedido) abrir();
+    });
+  };
+  new IntersectionObserver(([e], vista) => {
+    if (!e.isIntersecting) return;
+    vista.disconnect();
+    baixar();
+  }, { rootMargin: "1500px" }).observe(area);
+  botao.addEventListener("click", () => {
+    if (pronta) return abrir();
+    pedido = true;
+    botao.disabled = true;
+    botao.textContent = f.jogoCarregando;
+    baixar();
+    // Se a arte não chegar nem depois das novas tentativas, o botão volta para a pessoa tentar.
+    setTimeout(() => {
+      if (pronta) return;
+      pedido = false;
       botao.disabled = false;
-    }
+      botao.textContent = original;
+    }, DESISTENCIA_DO_JOGO_MS);
   });
 }
 

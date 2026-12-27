@@ -9,6 +9,8 @@ const TECLAS: Record<string, Acao> = {
   KeyJ: "golpear", KeyX: "golpear", KeyF: "golpear", Enter: "golpear", KeyK: "impulso", ShiftLeft: "impulso", ShiftRight: "impulso",
 };
 const PAUSA_DA_QUEDA_S = 1.2;
+/** Com menos que isto na tela o jogo pausa, para ninguém perder vida sem ver. */
+const PARTE_VISIVEL = 0.35;
 
 export interface TextosDoJogo {
   mensagens: Partial<Record<Evento, string>>;
@@ -70,7 +72,6 @@ export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: T
     pedido = requestAnimationFrame(quadro);
   };
   const apertar = (acao: Acao) => {
-    if (mundo.terminou && acao === "golpear") mundo = new Mundo();
     apertadas.add(acao);
     toques.add(acao);
   };
@@ -83,6 +84,11 @@ export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: T
     if (evento.code === "Escape") {
       apertadas.clear();
       (document.activeElement as HTMLElement | null)?.blur();
+      return;
+    }
+    if (evento.code === "KeyR" && mundo.venceu && evento.target === tela) {
+      mundo = new Mundo();
+      aviso.textContent = "";
       return;
     }
     const acao = TECLAS[evento.code];
@@ -116,10 +122,10 @@ export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: T
   const tamanho = new ResizeObserver(() => desenho.ajustar());
   tamanho.observe(tela);
   const vista = new IntersectionObserver(([entrada]) => {
-    visivel = entrada.isIntersecting;
+    visivel = entrada.intersectionRatio >= PARTE_VISIVEL;
     if (!visivel) apertadas.clear();
     retomar();
-  });
+  }, { threshold: PARTE_VISIVEL });
   vista.observe(tela);
   document.addEventListener("visibilitychange", retomar, { signal });
   desenho.ajustar();
