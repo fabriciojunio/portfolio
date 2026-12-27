@@ -73,7 +73,7 @@ export interface Comandos {
 
 export type EstadoDaKaida = "parada" | "corrida" | "pulo" | "queda" | "impulso" | "golpe" | "ferida" | "morta";
 export type FaseDoJavali = "rondando" | "avisando" | "investindo" | "tonto";
-export type Evento = "moeda" | "impulso" | "fragmento" | "vida" | "descanso" | "ferida" | "golpe" | "acertou" | "derrotou" | "chegou" | "morreu";
+export type Evento = "moeda" | "impulso" | "fragmento" | "vida" | "descanso" | "ferida" | "golpe" | "acertou" | "derrotou" | "beirada" | "venceu" | "morreu";
 
 export interface Javali { x: number; lado: 1 | -1; vida: number; fase: FaseDoJavali; tempo: number; vx: number; ataque: number; ferido: number }
 interface Item { x: number; y: number; tipo: "moeda" | "impulso" | "fragmento" | "vida"; pego: boolean }
@@ -100,8 +100,8 @@ export class Mundo {
   descansos = procurar("C", (x) => x + 0.5);
   laje = { x: 0, y: 0, fase: "parada" as "parada" | "andando" | "caindo", tempo: 0, vy: 0 };
   moedas = 0;
-  terminou = false;
-  readonly saida = procurar(">", (x) => x)[0];
+  venceu = false;
+  readonly fimDoCaminho = procurar(">", (x) => x)[0];
   readonly totalDeMoedas = this.itens.filter((item) => item.tipo === "moeda").length;
 
   private readonly origemDaLaje = procurar("L", (x, y) => ({ x, y }))[0];
@@ -112,6 +112,7 @@ export class Mundo {
   private esperaDoImpulso = 0;
   private ignoraPlataforma = 0;
   private acertou = false;
+  private naBeirada = false;
   private antes: Comandos = { x: 0, pular: false, descer: false, golpear: false, impulso: false };
   private eventos: Evento[] = [];
 
@@ -123,13 +124,11 @@ export class Mundo {
   /** Avança um passo da física e devolve o que aconteceu nele. */
   passo(comandos: Comandos): Evento[] {
     this.eventos = [];
-    if (!this.terminou) {
-      this.moverLaje();
-      this.moverKaida(comandos);
-      for (const javali of this.javalis) this.moverJavali(javali);
-      this.javalis = this.javalis.filter((javali) => javali.vida > 0 || javali.ferido > 0);
-      this.pegarItens();
-    }
+    this.moverLaje();
+    this.moverKaida(comandos);
+    for (const javali of this.javalis) this.moverJavali(javali);
+    this.javalis = this.javalis.filter((javali) => javali.vida > 0 || javali.ferido > 0);
+    this.pegarItens();
     this.antes = { ...comandos };
     return this.eventos;
   }
@@ -354,9 +353,13 @@ export class Mundo {
       k.vida = k.vidaMaxima;
       this.eventos.push("descanso");
     }
-    if (k.x > this.saida && k.estado !== "morta") {
-      this.terminou = true;
-      this.eventos.push("chegou");
+    if (!this.venceu && this.moedas === this.totalDeMoedas) {
+      this.venceu = true;
+      this.eventos.push("venceu");
     }
+    // A beirada só avisa: quem ainda não pegou tudo pode voltar e continuar.
+    const naBeirada = k.x > this.fimDoCaminho;
+    if (naBeirada && !this.naBeirada && !this.venceu) this.eventos.push("beirada");
+    this.naBeirada = naBeirada;
   }
 }

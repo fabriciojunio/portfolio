@@ -33,7 +33,7 @@
 <body>
 <a class="pular" href="#projetos">{{pularParaProjetos}}</a>
 <header class="topo"><a class="marca" href="#inicio" aria-label="{{marcaRotulo}}"><b>FJ</b><span>{{marcaLinha1}}<br>{{marcaLinha2}}</span></a>
-<nav aria-label="{{navRotulo}}"><a href="#projetos">{{navProjetos}}</a><a href="#pesquisa">{{navPesquisa}}</a><a href="#mais">{{navMais}}</a><a href="#trajetoria">{{navTrajetoria}}</a><a href="/lab">{{navIde}}</a>
+<nav aria-label="{{navRotulo}}"><a href="#trajetoria">{{navTrajetoria}}</a><a href="#projetos">{{navProjetos}}</a><a href="#pesquisa">{{navPesquisa}}</a><a href="#mais">{{navMais}}</a><a href="/lab">{{navIde}}</a>
 <span class="idiomas"><a href="/" hreflang="pt-BR" lang="pt-BR" aria-label="Português"{{atualPt}}>PT</a><a href="/en" hreflang="en" lang="en" aria-label="English"{{atualEn}}>EN</a><a href="/es" hreflang="es" lang="es" aria-label="Español"{{atualEs}}>ES</a></span>
 <a class="btn" href="#contato">{{conversar}}</a></nav></header>
 <main>
@@ -46,8 +46,19 @@
 <p class="cargo">{{cargo}}</p>
 <p>{{apresentacao}}</p>
 <div class="passos"><a class="btn" href="#projetos">{{verProjetos}}</a><a class="btn contorno" href="/lab">{{abrirIde}}</a></div></div>
-<ul class="fatos"><li><b id="total-de-projetos">15</b>{{fatoProjetos}}</li><li><b>{{media}}</b>{{fatoMedia}}</li><li><b>{{milMetodos}}</b>{{fatoPesquisa}}</li></ul></div>
+<ul class="fatos"><li><b>80%</b>{{fatoTrabalho}}</li><li><b id="total-de-projetos">15</b>{{fatoProjetos}}</li><li><b>{{media}}</b>{{fatoMedia}}</li></ul></div>
 </section>
+
+<section class="faixa" id="trajetoria"><div class="miolo">
+<div class="regua"><h2>{{trajetoriaTitulo}}</h2></div>
+<div class="historia"><img class="retrato" src="/img/fabricio-junio.webp" width="640" height="640" loading="lazy" alt="{{retrato}}">
+<ol class="log">
+<li><b aria-hidden="true">+</b><time>{{periodo1}}</time><div><h3>{{cargo1}}</h3><p>{{cargo1Texto}}</p></div></li>
+<li class="foi"><b aria-hidden="true">-</b><time>{{periodo4}}</time><div><h3>{{cargo4}}</h3><p>{{cargo4Texto}}</p></div></li>
+<li class="foi"><b aria-hidden="true">-</b><time>{{periodo2}}</time><div><h3>{{cargo2}}</h3><p>{{cargo2Texto}}</p></div></li>
+<li class="foi"><b aria-hidden="true">-</b><time>{{periodo3}}</time><div><h3>{{cargo3}}</h3><p>{{cargo3Texto}}</p></div></li>
+</ol></div>
+</div></section>
 
 <section class="faixa" id="projetos"><div class="miolo"><div class="regua"><h2>{{projetosTitulo}}</h2><a href="#mais">{{verTodos}}</a></div><div class="caso" data-projeto>
 <h3 class="enorme" id="vitrine-bauru">Vitrine Bauru</h3>
@@ -143,8 +154,8 @@
 <div class="jogo" id="jogo"><div class="jogo-tela"><canvas tabindex="0" role="application" aria-label="{{jogoRotulo}}"></canvas>
 <p class="placar" data-placar></p>
 <button class="btn" id="jogar">{{jogar}}</button></div>
-<p class="jogo-aviso" data-aviso role="status">{{jogoAjuda}}</p>
-<div class="botoes" aria-hidden="true"><span><button tabindex="-1" data-acao="esquerda">&#9664;</button><button tabindex="-1" data-acao="direita">&#9654;</button></span><span><button tabindex="-1" data-acao="golpear">{{botaoGolpe}}</button><button tabindex="-1" data-acao="impulso">{{botaoImpulso}}</button><button tabindex="-1" data-acao="pular">{{botaoPulo}}</button></span></div></div></div>
+<div class="botoes" aria-hidden="true"><span><button tabindex="-1" data-acao="esquerda">&#9664;</button><button tabindex="-1" data-acao="direita">&#9654;</button></span><span><button tabindex="-1" data-acao="golpear">{{botaoGolpe}}</button><button tabindex="-1" data-acao="impulso">{{botaoImpulso}}</button><button tabindex="-1" data-acao="pular">{{botaoPulo}}</button></span></div>
+<p class="jogo-aviso" data-aviso role="status"><span class="com-teclado">{{jogoAjuda}}</span><span class="com-toque">{{jogoAjudaToque}}</span></p></div></div>
 <div class="vale" id="vale" tabindex="0" role="region" aria-label="{{valeRotulo}}">
 <figure><div class="jan"><img src="/img/kaida-1.webp" loading="lazy" alt="{{regiao1Imagem}}"></div><figcaption>Orla da Vila<span>{{regiao1}}</span></figcaption></figure>
 <figure><div class="jan"><img src="/img/kaida-2.webp" loading="lazy" alt="{{regiao2Imagem}}"></div><figcaption>Floresta Silente<span>{{regiao2}}</span></figcaption></figure>
@@ -162,7 +173,7 @@
 <p>{{rastroTexto2}}</p>
 <div class="links"><a href="https://github.com/fabriciojunio/rastro">{{rastroCodigo}}</a><a href="https://github.com/fabriciojunio/rastro/blob/HEAD/docs/resultados.md">{{rastroResultados}}</a><a href="/lab?arquivo=%2Fprojetos%2Frastro.py">{{naIde}}</a></div></div>
 <div><p class="forte">{{precisaoMedia}}</p><div class="barras" id="barras"></div><p class="nota abaixo">{{rastroNota}}</p></div></div>
-<div class="duo"><div data-projeto><h3 class="grande" id="caete">Caeté</h3><p>{{caeteTexto1}}</p><p>{{caeteTexto2}}</p></div>
+<div class="duo"><div data-projeto><h3 class="grande" id="caete">Caeté</h3><p>{{caeteTexto1}}</p><p>{{caeteTexto2}}</p><p>{{caeteTexto3}}</p></div>
 <div data-projeto><h3 class="grande" id="aurora">AURORA</h3><p>{{auroraTexto1}}</p><p>{{auroraTexto2}}</p><div class="links"><a href="https://aurora-astronaut-health.vercel.app">{{auroraAbrir}}</a><a href="https://github.com/fabriciojunio/aurora-astronaut-health">{{codigo}}</a><a href="/lab?arquivo=%2Fprojetos%2Faurora.ts">{{naIde}}</a></div></div></div>
 </div></section>
 
@@ -183,18 +194,8 @@
 <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="m20 18-8 8 8 8M32 18l8 8-8 8M28.500 15l-5 22"/></svg><div><h3>{{passo2}}</h3><p>{{passo2Texto}}</p></div></li>
 <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="M28 13 17 28h8l-2 11 12-16h-8z"/></svg><div><h3>{{passo3}}</h3><p>{{passo3Texto}}</p></div></li>
 <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="m16 27 7 7 14-16"/></svg><div><h3>{{passo4}}</h3><p>{{passo4Texto}}</p></div></li></ol></div>
-<div class="verdao"><canvas id="nota" data-texto="{{media}}" aria-hidden="true"></canvas><p class="lede"><span class="sr">{{media}}: </span>{{mediaTexto}}</p></div>
+<div class="verdao"><canvas id="nota" data-texto="80%" aria-hidden="true"></canvas><p class="lede"><span class="sr">80%: </span>{{resultadoTexto}}</p></div>
 </section>
-
-<section class="faixa" id="trajetoria"><div class="miolo">
-<div class="regua"><h2>{{trajetoriaTitulo}}</h2></div>
-<div class="historia"><img class="retrato" src="/img/fabricio.webp" width="640" height="640" loading="lazy" alt="{{retrato}}">
-<ol class="log">
-<li><b aria-hidden="true">+</b><time>{{periodo1}}</time><div><h3>{{cargo1}}</h3><p>{{cargo1Texto}}</p></div></li>
-<li class="foi"><b aria-hidden="true">-</b><time>{{periodo2}}</time><div><h3>{{cargo2}}</h3><p>{{cargo2Texto}}</p></div></li>
-<li class="foi"><b aria-hidden="true">-</b><time>{{periodo3}}</time><div><h3>{{cargo3}}</h3><p>{{cargo3Texto}}</p></div></li>
-</ol></div>
-</div></section>
 
 <section class="fim" id="contato"><img class="cena" src="/img/mesa.webp" loading="lazy" alt="{{mesaImagem}}"><div class="miolo">
 <h2>{{contatoTitulo1}}<br>{{contatoTitulo2}}</h2>
@@ -204,7 +205,7 @@
 <li><a href="mailto:junioad555@gmail.com"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><path d="M11 14h18v13H11zM11 14l9 7 9-7"/></svg>junioad555@gmail.com</a></li>
 <li><a href="https://www.linkedin.com/in/fabricio-junio-dias/"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><text x="20" y="25.500" text-anchor="middle">in</text></svg>linkedin.com/in/fabricio-junio-dias</a></li>
 <li><a href="https://github.com/fabriciojunio"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><path d="m16 14-6 6 6 6M24 14l6 6-6 6"/></svg>github.com/fabriciojunio</a></li></ul>
-<footer><span>Fabrício Júnio, Bauru, SP</span><span>{{rodape}} <a href="/lab">{{rodapeIde}}</a></span></footer>
+<footer><span>Fabrício Júnio, Bauru, SP</span><span>{{rodape}} <a href="/lab">{{rodapeIde}}</a></span><span>{{rodapeVisitas}}</span></footer>
 </div></section>
 </main>
 </body>

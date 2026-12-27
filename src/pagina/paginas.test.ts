@@ -70,6 +70,15 @@ describe("conteúdo da página", () => {
     for (const e of d.querySelectorAll("[data-img]")) expect(e.getAttribute("aria-label")).toBeTruthy();
   });
 
+  it("projeto, código e demonstração abrem em outra aba", () => {
+    const paraFora = [...d.querySelectorAll('a[href^="https:"], a[href^="/lab?"]')];
+    expect(paraFora.length).toBeGreaterThan(20);
+    for (const a of paraFora) {
+      expect(a.getAttribute("target")).toBe("_blank");
+      expect(a.getAttribute("rel")).toContain("noopener");
+    }
+  });
+
   it("links externos usam https", () => {
     for (const a of d.querySelectorAll("a[href]")) expect(a.getAttribute("href")).toMatch(/^(https:\/\/|\/|#|mailto:)/);
   });
