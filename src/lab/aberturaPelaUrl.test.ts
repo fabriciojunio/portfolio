@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { aberturaPedida } from "./aberturaPelaUrl";
-import { PROJECTS } from "../site/data";
 
 describe("abertura da IDE pela URL", () => {
   it("abre o arquivo pedido e liga o painel quando run=1", () => {
-    const pedido = aberturaPedida("?arquivo=/projetos/contaflux.py&run=1");
-    expect(pedido).toEqual({ caminho: "/projetos/contaflux.py", rodar: true });
+    const pedido = aberturaPedida("?arquivo=/projetos/kaida.cs&run=1");
+    expect(pedido).toEqual({ caminho: "/projetos/kaida.cs", rodar: true });
   });
 
   it("sem run=1 o arquivo abre, mas o painel fica fechado", () => {
@@ -33,18 +32,5 @@ describe("abertura da IDE pela URL", () => {
       caminho: "/sobre.md",
       rodar: false,
     });
-  });
-
-  it("todo link de demo da vitrine é entendido aqui", () => {
-    // Fecha o circuito: o formato que o Work.tsx monta é o mesmo que esta
-    // função lê. Se um dos dois mudar sozinho, o botão vira link quebrado.
-    for (const p of PROJECTS) {
-      if (!p.labDemo) continue;
-      const busca = `?arquivo=${encodeURIComponent(p.labDemo)}&run=1`;
-      expect(aberturaPedida(busca), `link de ${p.slug}`).toEqual({
-        caminho: p.labDemo,
-        rodar: true,
-      });
-    }
   });
 });

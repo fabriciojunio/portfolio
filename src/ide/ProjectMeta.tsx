@@ -42,9 +42,9 @@ export default function ProjectMeta({ file }: Props) {
       )}
 
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11.5px]">
-        <span>{m.presentationOnly ? "Apresentação pública do projeto" : m.source ? "Trecho do repositório" : "Exemplo simplificado do projeto"}</span>
-        {m.source && <a href={m.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">arquivo de origem ↗</a>}
-        {m.github ? (
+        {m.page && <a href={m.page} className="underline underline-offset-4 text-[#ededed]">← ver no portfólio</a>}
+        {m.source && <a href={m.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">↗ arquivo de origem</a>}
+        {m.github && (
           <a
             href={m.github}
             target="_blank"
@@ -53,8 +53,6 @@ export default function ProjectMeta({ file }: Props) {
           >
             ↗ código no GitHub
           </a>
-        ) : (
-          <span className="text-[#6b6b6b]">código privado</span>
         )}
         {m.demo && (
           <a
@@ -65,9 +63,6 @@ export default function ProjectMeta({ file }: Props) {
           >
             ↗ abrir demonstração
           </a>
-        )}
-        {m.demoAcesso && (
-          <span className="text-[#6b6b6b]">entrar com {m.demoAcesso}</span>
         )}
         {file.runnable && (
           <span className="text-[#ededed]">

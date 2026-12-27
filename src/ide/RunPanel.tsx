@@ -3,22 +3,12 @@ import { AnimatePresence, m } from "motion/react";
 import { useIDE } from "../state/useIDE";
 import { CloseIcon } from "./icons";
 
-const ZodDemo = lazy(() => import("../demos/ZodDemo"));
-const VagasDemo = lazy(() => import("../demos/VagasDemo"));
-const ContafluxDemo = lazy(() => import("../demos/ContafluxDemo"));
 const CardiocamDemo = lazy(() => import("../demos/CardiocamDemo"));
 const KaidaDemo = lazy(() => import("../demos/KaidaDemo"));
-const BicudoDemo = lazy(() => import("../demos/BicudoDemo"));
-const PermaneiaDemo = lazy(() => import("../demos/PermaneiaDemo"));
 
 const DEMO_TITLES = {
-  zod:          "Apontamento de Horas / Validação Zod",
-  "vagas-score": "JIS / Motor de Score de Vagas",
-  "contagem-de-linha": "Contaflux / Contagem por cruzamento de linha",
-  rppg:         "Cardiocam / GREEN e POS lado a lado",
-  pulo:         "Kaida / Coyote time e buffer de pulo",
-  impulso:      "Bicudo / O impulso troca a velocidade, não soma",
-  "fuzzy-evasao": "PermaneIA / Risco de evasão por lógica fuzzy",
+  rppg: "CardioCam / dois métodos lado a lado",
+  jogo: "Kaida / Orla da Vila",
 } as const;
 
 export default function RunPanel() {
@@ -61,7 +51,7 @@ export default function RunPanel() {
     >
       <header className="h-9 flex items-center justify-between px-3 border-b border-[#1c1c1c] bg-[#0c0c0c]">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#ffffff] animate-pulse" />
+          <span className="w-2 h-2 bg-[#0fb457]" />
           <span className="text-[11px] uppercase tracking-[1.2px] text-[#6b6b6b]">
             run
           </span>
@@ -98,13 +88,8 @@ export default function RunPanel() {
             </div>
           }
         >
-          {kind === "zod" && <ZodDemo />}
-          {kind === "vagas-score" && <VagasDemo />}
-          {kind === "contagem-de-linha" && <ContafluxDemo />}
           {kind === "rppg" && <CardiocamDemo />}
-          {kind === "pulo" && <KaidaDemo />}
-          {kind === "impulso" && <BicudoDemo />}
-          {kind === "fuzzy-evasao" && <PermaneiaDemo />}
+          {kind === "jogo" && <KaidaDemo />}
         </Suspense>
       </div>
     </m.section>

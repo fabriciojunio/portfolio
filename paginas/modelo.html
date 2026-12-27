@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="{{idioma}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{titulo}}</title>
+<meta name="description" content="{{descricao}}">
+<meta name="author" content="Fabrício Júnio">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://portfolio-a3qn.vercel.app{{caminho}}">
+<link rel="alternate" hreflang="pt-BR" href="https://portfolio-a3qn.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://portfolio-a3qn.vercel.app/en">
+<link rel="alternate" hreflang="es" href="https://portfolio-a3qn.vercel.app/es">
+<link rel="alternate" hreflang="x-default" href="https://portfolio-a3qn.vercel.app/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{titulo}}">
+<meta property="og:description" content="{{descricao}}">
+<meta property="og:url" content="https://portfolio-a3qn.vercel.app{{caminho}}">
+<meta property="og:image" content="https://portfolio-a3qn.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Fabrício Júnio">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Fabrício Júnio","jobTitle":"{{cargo}}","url":"https://portfolio-a3qn.vercel.app","email":"junioad555@gmail.com","sameAs":["https://github.com/fabriciojunio","https://www.linkedin.com/in/fabricio-junio-dias/"],"address":{"@type":"PostalAddress","addressLocality":"Bauru","addressRegion":"SP","addressCountry":"BR"}}
+</script>
+<link rel="preload" as="image" href="/img/notebook.webp" fetchpriority="high">
+<link rel="stylesheet" href="/src/pagina/estilo.css">
+<script type="module" src="/src/pagina/principal.ts"></script>
+</head>
+<body>
+<a class="pular" href="#projetos">{{pularParaProjetos}}</a>
+<header class="topo"><a class="marca" href="#inicio" aria-label="{{marcaRotulo}}"><b>FJ</b><span>{{marcaLinha1}}<br>{{marcaLinha2}}</span></a>
+<nav aria-label="{{navRotulo}}"><a href="#projetos">{{navProjetos}}</a><a href="#pesquisa">{{navPesquisa}}</a><a href="#mais">{{navMais}}</a><a href="#trajetoria">{{navTrajetoria}}</a><a href="/lab">{{navIde}}</a>
+<span class="idiomas"><a href="/" hreflang="pt-BR" lang="pt-BR" aria-label="Português"{{atualPt}}>PT</a><a href="/en" hreflang="en" lang="en" aria-label="English"{{atualEn}}>EN</a><a href="/es" hreflang="es" lang="es" aria-label="Español"{{atualEs}}>ES</a></span>
+<a class="btn" href="#contato">{{conversar}}</a></nav></header>
+<main>
+
+<section class="capa" id="inicio">
+<h1 class="sr">{{h1}}</h1>
+<canvas id="nome" aria-hidden="true"></canvas>
+<div class="figura" id="figura" role="img" aria-label="{{notebookRotulo}}"><img src="/img/notebook.webp" alt="" width="1463" height="1132"><div id="visor"></div></div>
+<div class="capa-pe"><div class="ident"><span class="sob" aria-hidden="true">Júnio</span>
+<p class="cargo">{{cargo}}</p>
+<p>{{apresentacao}}</p>
+<div class="passos"><a class="btn" href="#projetos">{{verProjetos}}</a><a class="btn contorno" href="/lab">{{abrirIde}}</a></div></div>
+<ul class="fatos"><li><b id="total-de-projetos">15</b>{{fatoProjetos}}</li><li><b>{{media}}</b>{{fatoMedia}}</li><li><b>{{milMetodos}}</b>{{fatoPesquisa}}</li></ul></div>
+</section>
+
+<section class="faixa" id="projetos"><div class="miolo"><div class="regua"><h2>{{projetosTitulo}}</h2><a href="#mais">{{verTodos}}</a></div><div class="caso" data-projeto>
+<h3 class="enorme" id="vitrine-bauru">Vitrine Bauru</h3>
+<div class="par inv"><div class="txt"><p class="lede">{{vitrineLede}}</p>
+<p>{{vitrineTexto1}}</p>
+<p>{{vitrineTexto2}}</p>
+<p class="tec">Java 21, Spring Boot, Kafka, PostgreSQL, React, Kubernetes</p>
+<div class="links"><a href="https://vitrine-bauru.vercel.app">{{vitrineAbrir}}</a><a href="https://github.com/fabriciojunio/vitrine-bauru">{{codigo}}</a><a href="/lab?arquivo=%2Fprojetos%2Fvitrine-bauru.java">{{naIde}}</a></div></div>
+<div class="fatias" data-img="/img/vitrine.webp" data-r="1264/800" role="img" aria-label="{{vitrineImagem}}"></div></div>
+</div></div></section>
+
+<section class="faixa painel"><div class="miolo caso" data-projeto>
+<h3 class="enorme" id="conectagente">Conect&shy;Agente</h3>
+<div class="par"><div class="fatias" data-img="/img/conectagente.webp" data-r="1264/800" role="img" aria-label="{{conectagenteImagem}}"></div>
+<div class="txt"><p class="lede">{{conectagenteLede}}</p>
+<p>{{conectagenteTexto1}}</p>
+<p>{{conectagenteTexto2}}</p>
+<p class="tec">React Native, SQLite, PostgreSQL, Next.js</p></div></div>
+<div class="sinal"><div class="linha"><button class="btn contorno" id="rede" aria-pressed="false">{{semSinal}}</button><button class="btn" id="visita">{{registrarVisita}}</button></div>
+<div class="lados"><div><p>{{noAparelho}} <span id="qa">3</span></p><div class="pilha" id="pa"></div></div><div><p>{{noServidor}} <span id="qs">0</span></p><div class="pilha ok" id="ps"></div></div></div>
+<p class="nota">{{filaNota}}</p></div>
+<div class="links sem-margem"><a href="https://conectagente-web.vercel.app">{{abrirPainel}}</a><a href="https://github.com/fabriciojunio/ConectAgente">{{codigo}}</a><a href="/lab?arquivo=%2Fprojetos%2Fconectagente.ts">{{naIde}}</a></div>
+</div></section>
+
+<section class="faixa" id="cardiocam"><div class="miolo caso" data-projeto>
+<h3 class="enorme">CardioCam</h3>
+<div class="par"><div class="monitor"><canvas id="pulso" role="img" aria-label="{{pulsoImagem}}"></canvas>
+<div class="leitura" aria-live="polite"><strong id="bpm">72</strong><span>bpm</span><p id="veredito"></p></div>
+<label for="luz"><b>{{luzRotulo}}</b></label><input type="range" id="luz" min="0" max="100" value="85"></div>
+<div class="txt"><p class="lede">{{cardiocamLede}}</p>
+<p>{{cardiocamTexto1}}</p>
+<p>{{cardiocamTexto2}}</p>
+<p class="tec">Python, OpenCV, SciPy, JavaScript</p>
+<p class="nota">{{cardiocamNota}}</p>
+<div class="links"><a href="https://cardiocam.vercel.app">{{cardiocamAbrir}}</a><a href="https://github.com/fabriciojunio/cardiocam">{{codigo}}</a><a href="/lab?arquivo=%2Fprojetos%2Fcardiocam.py">{{naIde}}</a></div></div></div>
+</div></section>
+
+<section class="faixa painel"><div class="miolo caso" data-projeto>
+<h3 class="enorme" id="feira">Feira do Comando</h3>
+<div class="par"><div class="fatias" data-img="/img/feira.webp" data-r="1264/800" role="img" aria-label="{{feiraImagem}}"></div>
+<div class="txt"><p class="lede">{{feiraLede}}</p>
+<p>{{feiraTexto1}}</p>
+<p>{{feiraTexto2}}</p>
+<p class="tec">Java 21, Spring Boot, Kafka, PostgreSQL, Docker</p></div></div>
+<div class="saga"><p>{{sagaTexto}}</p>
+<div class="passos"><button class="btn" id="cafe">{{pedirCafe}}</button><button class="btn contorno" id="oleo">{{pedirOleo}}</button></div>
+<div class="trilhos" id="trilhos" aria-live="polite"><p>{{trilhoPedidos}}</p><p>{{trilhoEstoque}}</p><p>{{trilhoCartao}}</p></div></div>
+<div class="links sem-margem"><a href="https://feira-do-comando.vercel.app">{{feiraAbrir}}</a><a href="https://github.com/fabriciojunio/feira-do-comando">{{codigo}}</a><a href="/lab?arquivo=%2Fprojetos%2Ffeira.java">{{naIde}}</a></div>
+</div></section>
+
+<section class="faixa"><div class="miolo caso" data-projeto>
+<h3 class="enorme" id="authcore">AuthCore</h3>
+<div class="par inv"><div class="txt"><p class="lede">{{authcoreLede}}</p>
+<p>{{authcoreTexto1}}</p>
+<p>{{authcoreTexto2}}</p>
+<p class="tec">Node.js, TypeScript, PostgreSQL, Redis, React</p>
+<div class="links"><a href="https://frontend-tan-mu-38.vercel.app">{{authcoreAbrir}}</a><a href="https://github.com/fabriciojunio/authcore">{{codigo}}</a><a href="/lab?arquivo=%2Fprojetos%2Fauthcore.ts">{{naIde}}</a></div></div>
+<div class="fatias" data-img="/img/authcore.webp" data-r="1264/800" role="img" aria-label="{{authcoreImagem}}"></div></div>
+</div></section>
+
+<section class="faixa brecha" id="brecha"><div class="miolo" data-projeto>
+<h3 class="enorme">brecha</h3>
+<div class="grade"><div class="txt">
+<p class="lede">{{brechaLede}}</p>
+<p>{{brechaTexto1}}</p>
+<p>{{brechaTexto2}}</p>
+<div class="passos"><button class="btn" id="b1">{{pedirV1}}</button><button class="btn contorno" id="b2">{{pedirV2}}</button></div>
+<div class="links"><a href="https://github.com/fabriciojunio/brecha">{{codigo}}</a><a href="https://github.com/fabriciojunio/brecha/blob/HEAD/docs/relatorio-pentest.md">{{relatorioPentest}}</a><a href="/lab?arquivo=%2Fprojetos%2Fbrecha.java">{{naIde}}</a></div>
+</div>
+<div class="resp" aria-live="polite" id="resp"><strong>?</strong><pre>GET /contas/200
+{{sessaoDaAna}}</pre><p>{{brechaEspera}}</p></div></div>
+<div class="diff" tabindex="0" role="region" aria-label="{{diffRotulo}}"><pre><span class="c">GET /contas/{id}</span><span class="m">-  sessao(auth);</span><span class="m">-  Conta conta = banco.conta(id).orElseThrow();</span><span class="p">+  Conta conta = contaDoDono(sessao(auth), id);</span><span class="c">   // {{diffComentario}}</span></pre></div>
+</div></section>
+
+<section class="faixa painel"><div class="miolo caso" data-projeto>
+<h3 class="enorme" id="crivo">crivo</h3>
+<div class="txt"><p class="lede">{{crivoLede}}</p>
+<p>{{crivoTexto}}</p></div>
+<div class="mesa"><div>
+<fieldset><legend>{{severidade}}</legend><div class="sev" id="sev"><button class="btn" data-s="0">{{sevBaixa}}</button><button class="btn" data-s="1" aria-pressed="true">{{sevMedia}}</button><button class="btn" data-s="2">{{sevAlta}}</button><button class="btn" data-s="3">{{sevCritica}}</button></div></fieldset>
+<label for="epss"><b>{{epssRotulo}} <span id="ev">4</span>%</b></label><input type="range" id="epss" min="0" max="100" value="4">
+<label class="kev" for="kev"><input type="checkbox" id="kev">{{kevRotulo}}</label></div>
+<div class="nivel" id="nivel" aria-live="polite"><b>P3</b><p></p></div></div>
+<div class="links sem-margem"><a href="https://github.com/fabriciojunio/crivo">{{codigo}}</a><a href="/lab?arquivo=%2Fprojetos%2Fcrivo.go">{{naIde}}</a></div>
+</div></section>
+
+<section class="faixa kaida" id="kaida"><div class="miolo caso" data-projeto>
+<h3 class="enorme">Kaida</h3>
+<div class="par inv"><div class="txt"><p class="lede">{{kaidaLede}}</p>
+<p>{{kaidaTexto1}}</p>
+<p>{{kaidaTexto2}}</p>
+<div class="links"><a href="https://github.com/fabriciojunio/kaida/releases/latest">{{kaidaBaixar}}</a><a href="https://github.com/fabriciojunio/kaida">{{codigo}}</a><a href="/lab?arquivo=%2Fprojetos%2Fkaida.cs">{{naIde}}</a></div></div>
+<div class="jogo" id="jogo"><div class="jogo-tela"><canvas tabindex="0" role="application" aria-label="{{jogoRotulo}}"></canvas>
+<p class="placar" data-placar></p>
+<button class="btn" id="jogar">{{jogar}}</button></div>
+<p class="jogo-aviso" data-aviso role="status">{{jogoAjuda}}</p>
+<div class="botoes" aria-hidden="true"><span><button tabindex="-1" data-acao="esquerda">&#9664;</button><button tabindex="-1" data-acao="direita">&#9654;</button></span><span><button tabindex="-1" data-acao="golpear">{{botaoGolpe}}</button><button tabindex="-1" data-acao="impulso">{{botaoImpulso}}</button><button tabindex="-1" data-acao="pular">{{botaoPulo}}</button></span></div></div></div>
+<div class="vale" id="vale" tabindex="0" role="region" aria-label="{{valeRotulo}}">
+<figure><div class="jan"><img src="/img/kaida-1.webp" loading="lazy" alt="{{regiao1Imagem}}"></div><figcaption>Orla da Vila<span>{{regiao1}}</span></figcaption></figure>
+<figure><div class="jan"><img src="/img/kaida-2.webp" loading="lazy" alt="{{regiao2Imagem}}"></div><figcaption>Floresta Silente<span>{{regiao2}}</span></figcaption></figure>
+<figure><div class="jan"><img src="/img/kaida-3.webp" loading="lazy" alt="{{regiao3Imagem}}"></div><figcaption>Lago Silente<span>{{regiao3}}</span></figcaption></figure>
+<figure><div class="jan"><img src="/img/kaida-4.webp" loading="lazy" alt="{{regiao4Imagem}}"></div><figcaption>Caverna Musgosa<span>{{regiao4}}</span></figcaption></figure>
+<figure><div class="jan"><img src="/img/kaida-5.webp" loading="lazy" alt="{{regiao5Imagem}}"></div><figcaption>Santuário<span>{{regiao5}}</span></figcaption></figure></div>
+<div class="vale-pe"><p class="nota">{{kaidaArte}}</p><div><button class="btn contorno" id="va" aria-label="{{regiaoAnterior}}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 3 6 10l7 7"/></svg></button><button class="btn contorno" id="vp" aria-label="{{regiaoProxima}}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 3 7 7-7 7"/></svg></button></div></div>
+</div></section>
+
+<section class="faixa painel" id="pesquisa"><div class="miolo caso">
+<div class="regua sem-margem"><h2>{{pesquisaTitulo}}</h2><p>{{pesquisaResumo}}</p></div>
+<div class="par inv" data-projeto><div class="txt"><h3 class="enorme" id="rastro">rastro</h3>
+<p class="lede">{{rastroLede}}</p>
+<p>{{rastroTexto1}}</p>
+<p>{{rastroTexto2}}</p>
+<div class="links"><a href="https://github.com/fabriciojunio/rastro">{{rastroCodigo}}</a><a href="https://github.com/fabriciojunio/rastro/blob/HEAD/docs/resultados.md">{{rastroResultados}}</a><a href="/lab?arquivo=%2Fprojetos%2Frastro.py">{{naIde}}</a></div></div>
+<div><p class="forte">{{precisaoMedia}}</p><div class="barras" id="barras"></div><p class="nota abaixo">{{rastroNota}}</p></div></div>
+<div class="duo"><div data-projeto><h3 class="grande" id="caete">Caeté</h3><p>{{caeteTexto1}}</p><p>{{caeteTexto2}}</p></div>
+<div data-projeto><h3 class="grande" id="aurora">AURORA</h3><p>{{auroraTexto1}}</p><p>{{auroraTexto2}}</p><div class="links"><a href="https://aurora-astronaut-health.vercel.app">{{auroraAbrir}}</a><a href="https://github.com/fabriciojunio/aurora-astronaut-health">{{codigo}}</a><a href="/lab?arquivo=%2Fprojetos%2Faurora.ts">{{naIde}}</a></div></div></div>
+</div></section>
+
+<section class="faixa auto" id="mais"><div class="miolo">
+<div class="regua"><h2>{{maisTitulo}}</h2></div><p class="lede abre-lista">{{maisLede}}</p>
+<div id="lista">
+<details name="mais" data-projeto><summary><span>Tentos</span><i aria-hidden="true"></i></summary><div class="dentro"><p>{{tentosTexto}}</p><div class="links"><a href="https://tentos.vercel.app">{{abrir}}</a></div></div></details>
+<details name="mais" data-projeto><summary><span>Atlas do GTA</span><i aria-hidden="true"></i></summary><div class="dentro"><p>{{atlasTexto}}</p><div class="links"><a href="https://atlasdogta.vercel.app">{{abrir}}</a></div></div></details>
+<details name="mais" data-projeto id="guarita"><summary><span>guarita</span><i aria-hidden="true"></i></summary><div class="dentro"><p>{{guaritaTexto}}</p><div class="links"><a href="https://github.com/fabriciojunio/guarita">{{codigo}}</a><a href="/lab?arquivo=%2Fprojetos%2Fguarita.py">{{naIde}}</a></div></div></details>
+<details name="mais" data-projeto id="alicerce"><summary><span>alicerce</span><i aria-hidden="true"></i></summary><div class="dentro"><p>{{alicerceTexto}}</p><div class="links"><a href="https://github.com/fabriciojunio/alicerce">{{codigo}}</a><a href="/lab?arquivo=%2Fprojetos%2Falicerce.java">{{naIde}}</a></div></div></details>
+</div></div></section>
+
+<section class="triplo" id="metodo">
+<div><h2>{{formacaoTitulo}}</h2><h3>{{cursoTitulo}}</h3><p>{{cursoTexto}}</p><h3>CiberEducação</h3><p>{{ciberTexto}}</p>
+<h3>{{paraConstruir}}</h3><p>Java 21, Spring Boot, Kafka, PostgreSQL, Node.js, React, TypeScript, Python, Go</p><h3>{{paraTestar}}</h3><p>{{paraTestarLista}}</p><h3>{{paraSustentar}}</h3><p>Docker, Kubernetes, Terraform, AWS, GitHub Actions, GitLab CI, SonarQube</p></div>
+<div><h2>{{metodoTitulo}}</h2><ol class="passo">
+<li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><circle cx="24" cy="24" r="8"/><path d="m30 30 7 7"/></svg><div><h3>{{passo1}}</h3><p>{{passo1Texto}}</p></div></li>
+<li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="m20 18-8 8 8 8M32 18l8 8-8 8M28.500 15l-5 22"/></svg><div><h3>{{passo2}}</h3><p>{{passo2Texto}}</p></div></li>
+<li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="M28 13 17 28h8l-2 11 12-16h-8z"/></svg><div><h3>{{passo3}}</h3><p>{{passo3Texto}}</p></div></li>
+<li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="m16 27 7 7 14-16"/></svg><div><h3>{{passo4}}</h3><p>{{passo4Texto}}</p></div></li></ol></div>
+<div class="verdao"><canvas id="nota" data-texto="{{media}}" aria-hidden="true"></canvas><p class="lede"><span class="sr">{{media}}: </span>{{mediaTexto}}</p></div>
+</section>
+
+<section class="faixa" id="trajetoria"><div class="miolo">
+<div class="regua"><h2>{{trajetoriaTitulo}}</h2></div>
+<div class="historia"><img class="retrato" src="/img/fabricio.webp" width="640" height="640" loading="lazy" alt="{{retrato}}">
+<ol class="log">
+<li><b aria-hidden="true">+</b><time>{{periodo1}}</time><div><h3>{{cargo1}}</h3><p>{{cargo1Texto}}</p></div></li>
+<li class="foi"><b aria-hidden="true">-</b><time>{{periodo2}}</time><div><h3>{{cargo2}}</h3><p>{{cargo2Texto}}</p></div></li>
+<li class="foi"><b aria-hidden="true">-</b><time>{{periodo3}}</time><div><h3>{{cargo3}}</h3><p>{{cargo3Texto}}</p></div></li>
+</ol></div>
+</div></section>
+
+<section class="fim" id="contato"><img class="cena" src="/img/mesa.webp" loading="lazy" alt="{{mesaImagem}}"><div class="miolo">
+<h2>{{contatoTitulo1}}<br>{{contatoTitulo2}}</h2>
+<p class="lede">{{contatoTexto}}</p>
+<div class="passos"><a class="btn verde" href="mailto:junioad555@gmail.com">{{escrever}}</a><button class="btn contorno" id="copiar">{{copiar}}</button></div>
+<ul class="canais">
+<li><a href="mailto:junioad555@gmail.com"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><path d="M11 14h18v13H11zM11 14l9 7 9-7"/></svg>junioad555@gmail.com</a></li>
+<li><a href="https://www.linkedin.com/in/fabricio-junio-dias/"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><text x="20" y="25.500" text-anchor="middle">in</text></svg>linkedin.com/in/fabricio-junio-dias</a></li>
+<li><a href="https://github.com/fabriciojunio"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><path d="m16 14-6 6 6 6M24 14l6 6-6 6"/></svg>github.com/fabriciojunio</a></li></ul>
+<footer><span>Fabrício Júnio, Bauru, SP</span><span>{{rodape}} <a href="/lab">{{rodapeIde}}</a></span></footer>
+</div></section>
+</main>
+</body>
+</html>

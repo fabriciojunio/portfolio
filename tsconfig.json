@@ -19,6 +19,6 @@
     "esModuleInterop": true
   },
   "include": ["src"],
-  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/dados/trechos"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

@@ -32,7 +32,7 @@ export default function Lab() {
     <MotionProvider>
       <a
         href="/"
-        className="fixed top-2 right-4 z-70 text-[11px] font-mono text-[#9a9a9a] hover:text-[#ffffff] bg-[#0c0c0c] border border-[#262626] rounded-sm px-2 py-1"
+        className="fixed top-1.5 right-4 z-70 text-[11px] font-mono font-semibold text-black bg-[#0fb457] hover:bg-white px-2.5 py-1.5"
       >
         ← voltar ao portfólio
       </a>

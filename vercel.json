@@ -1,5 +1,9 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/" }],
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/resultados/:projeto*", "destination": "/#projetos", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -68,11 +72,20 @@
       ]
     },
     {
-      "source": "/",
+      "source": "/(en|es|lab)?",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
     },

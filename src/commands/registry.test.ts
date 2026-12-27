@@ -8,7 +8,7 @@ const baseCtx = () => ({
   setPalette: vi.fn(),
   setRunPanel: vi.fn(),
   setQuickOpen: vi.fn(),
-  getActivePath: () => "/projetos/permaneia.ts",
+  getActivePath: () => "/projetos/kaida.cs",
 });
 
 describe("terminal command registry", () => {
@@ -35,9 +35,9 @@ describe("terminal command registry", () => {
 
   it("open invoca o callback de abrir arquivo", () => {
     const ctx = baseCtx();
-    const r = runCommand("open projetos/permaneia.ts", ctx);
+    const r = runCommand("open projetos/kaida.cs", ctx);
     r.effect?.();
-    expect(ctx.open).toHaveBeenCalledWith("/projetos/permaneia.ts");
+    expect(ctx.open).toHaveBeenCalledWith("/projetos/kaida.cs");
   });
 
   it("run dispara o painel quando o arquivo é runnable", () => {
@@ -67,7 +67,7 @@ describe("terminal command registry", () => {
     }
   });
   it("run não abre um painel em arquivos sem simulação", () => {
-    const ctx = { ...baseCtx(), getActivePath: () => "/projetos/almanaque.php" };
+    const ctx = { ...baseCtx(), getActivePath: () => "/projetos/brecha.java" };
     runCommand("run", ctx).effect?.();
     expect(ctx.setRunPanel).not.toHaveBeenCalled();
   });

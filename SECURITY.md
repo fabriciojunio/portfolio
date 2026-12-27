@@ -2,7 +2,7 @@
 
 *[Read this in English](SECURITY.en.md)*
 
-Este é um portfólio estático (React + Vite) servido pela Vercel. Não há
+Este é um portfólio estático (HTML e TypeScript na página inicial, React na IDE) servido pela Vercel. Não há
 backend, banco de dados, autenticação nem dado de usuário: todo o conteúdo é
 público e roda no browser. O que dá para atacar aqui é o browser de quem
 visita, e é para isso que a configuração abaixo olha.

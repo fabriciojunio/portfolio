@@ -2,23 +2,19 @@
 
 *[Read this in English](README.en.md)*
 
-**Segurança de aplicações (AppSec) com base de desenvolvedor.**
+Desenvolvedor back-end Java e full stack.
 
-[Portfólio publicado](https://portfolio-a3qn.vercel.app) · [IDE no navegador](https://portfolio-a3qn.vercel.app/lab)
+[Portfólio](https://portfolio-a3qn.vercel.app) · [IDE no navegador](https://portfolio-a3qn.vercel.app/lab) · [English](https://portfolio-a3qn.vercel.app/en) · [Español](https://portfolio-a3qn.vercel.app/es)
 
-## Conteúdo
+## O que tem aqui
 
-Os projetos de segurança vêm primeiro: AuthCore, Feira do Comando, brecha, alicerce, crivo e guarita. Depois os destaques: Vitrine Bauru (extensão com a SEDECON), ConectAgente (TCC e iniciação científica, Saruê), rastro (pesquisa) e AURORA (NASA Space Apps 2026). A IA aplicada fica em seguida, e os demais trabalhos acadêmicos e projetos complementares ficam numa seção expansível.
+- **Página inicial** em português, inglês e espanhol, em HTML puro e TypeScript, sem framework. As demonstrações rodam na própria página: a fila sem internet do ConectAgente, o pedido desfeito da Feira do Comando, a invasão do brecha, a prioridade do crivo e o pulso simulado do CardioCam.
+- **Kaida jogável.** A primeira região do jogo, com o mapa e as medidas do original em Unity, reescrita para o navegador. Só é baixada quando alguém aperta Jogar.
+- **IDE em `/lab`**, em React e Monaco, com um trecho real de cada projeto e link para a linha de origem.
 
-Cada card informa o problema, o que eu fiz, os resultados, a segurança aplicada, como conferir e o escopo da demonstração. Nos projetos de segurança, o trecho de código é real e aponta para a linha de origem no repositório. Os dados dos cards e os arquivos da IDE compartilham a mesma fonte em `src/site/data.ts`.
+As demonstrações são simulações e estão identificadas como tal. O gráfico do CardioCam não é medição clínica.
 
-As interfaces de demonstração e as simulações são identificadas como tal. A IDE apresenta trechos selecionados e simulações em JavaScript; não executa os serviços Java, PHP, Python ou Unity dos repositórios. O exemplo do Cardiocam usa sinais sintéticos e não representa uma medição clínica validada.
-
-## Stack
-
-React 19 · TypeScript · Vite 7 · Tailwind CSS · Motion · Monaco Editor · Vitest · Testing Library
-
-## Desenvolvimento
+## Como rodar
 
 ```bash
 npm ci
@@ -33,27 +29,30 @@ npm run lint
 npm run build
 npx playwright install chromium
 npm run test:e2e
-npm run preview
 ```
 
-Os testes verificam catálogo, tradução, expansão dos projetos, roteiros, links, abertura da IDE, algoritmos das simulações, terminal e configuração de segurança. O CI executa auditoria de dependências, lint, testes, build e navegação no desktop e no celular. O fluxo de segurança roda CodeQL, gitleaks e OSV-Scanner a cada push, e o OWASP ZAP varre o site publicado toda semana e a cada publicação. Detalhes em [SECURITY.md](SECURITY.md).
+## Como está organizado
 
-## IDE
+| Pasta | O que guarda |
+|---|---|
+| `paginas/modelo.html` | o HTML da página inicial, com `{{chaves}}` no lugar dos textos |
+| `paginas/textos/` | os textos de cada idioma |
+| `scripts/gerar-paginas.mjs` | monta as três páginas antes do build |
+| `src/pagina/` | estilo e demonstrações da página inicial |
+| `src/pagina/kaida/` | regras, desenho e controles do jogo |
+| `src/dados/` | projetos e trechos de código da IDE |
+| `src/ide/`, `src/vfs/`, `src/commands/` | a IDE, os arquivos virtuais e o terminal |
 
-- `Ctrl/Cmd+K`: paleta de comandos.
-- `Ctrl/Cmd+P`: pesquisa de arquivos.
-- `Ctrl/Cmd+\``: terminal virtual.
-- `Ctrl/Cmd+B`: barra lateral.
-- **Run:** abre a simulação dos arquivos compatíveis.
+Para mudar um texto, edite `paginas/textos/pt.json` e os outros dois idiomas. Um teste reprova se faltar chave em algum deles.
 
-Comandos: `ls`, `cat`, `open`, `run`, `tree`, `whoami`, `projetos`, `stack`, `contato`, `ajuda` e `clear`. O terminal é uma interface de navegação virtual, sem acesso ao sistema operacional.
+## Testes e segurança
 
-## Publicação e segurança
+Os testes cobrem as regras do jogo e das demonstrações, os três idiomas, os links entre a página e a IDE, o terminal e os cabeçalhos de segurança. No navegador, no computador e no celular, conferem também acessibilidade (WCAG 2.2 AA), telas de 320 px e a página sem JavaScript.
 
-O build de produção é publicado na Vercel. As rotas antigas de resultados encaminham o visitante à seleção atual de projetos. O sitemap inclui o portfólio e a IDE.
+O CI roda auditoria de dependências, lint, testes e build. O fluxo de segurança roda CodeQL, gitleaks e OSV-Scanner a cada push, e o OWASP ZAP varre o site publicado toda semana. Detalhes em [SECURITY.md](SECURITY.md) e as decisões visuais em [DESIGN.md](DESIGN.md).
 
-Os assets são locais, incluindo fontes e workers do Monaco. A configuração mantém CSP, HSTS, bloqueio de enquadramento, políticas de permissões e ausência de source maps em produção.
+## Créditos
 
-A imagem de compartilhamento está em `public/og.png`. O gerador `scripts/gerar-cartao-og.py` utiliza Pillow e as fontes do Windows; não faz parte do build.
+A arte do Kaida é do pacote Legacy Fantasy, de Anokolisa. As capturas usam também o Stringstar Fields.
 
 Autor: [Fabrício Júnio](https://github.com/fabriciojunio).

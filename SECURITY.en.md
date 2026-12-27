@@ -2,7 +2,7 @@
 
 *[Leia em português](SECURITY.md)*
 
-This is a static portfolio (React + Vite) served by Vercel. There is no back end, database,
+This is a static portfolio (HTML and TypeScript on the home page, React in the IDE) served by Vercel. There is no back end, database,
 authentication or user data: all content is public and runs in the browser. What can be attacked
 here is the visitor's browser, and that is what the configuration below looks after.
 

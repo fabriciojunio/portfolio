@@ -22,10 +22,9 @@ export interface VFile {
   meta?: {
     project?: string;
     source?: string;
-    presentationOnly?: boolean;
+    page?: string;
     github?: string;
-    demo?: string | null;
-    demoAcesso?: string;
+    demo?: string;
     demoNote?: string;
     stack?: string[];
     role?: string;
@@ -33,13 +32,8 @@ export interface VFile {
 }
 
 export type RunKind =
-  | "zod"
-  | "vagas-score"
-  | "contagem-de-linha"
   | "rppg"
-  | "pulo"
-  | "impulso"
-  | "fuzzy-evasao";
+  | "jogo";
 
 export interface DirNode {
   type: "dir";

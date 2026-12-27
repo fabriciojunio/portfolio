@@ -3,32 +3,12 @@
 @theme {
   --default-ring-color: #ffffff;
 
-  --font-serif: 'Instrument Serif', 'EB Garamond', Georgia, serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --animate-cardFloat: cardFloat 9s ease-in-out infinite;
-  --animate-marquee: marquee 36s linear infinite;
   --animate-fadeIn: fadeIn 0.2s ease-out forwards;
   --animate-blink: blink 1s step-end infinite;
 
-  @keyframes cardFloat {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-14px);
-    }
-  }
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
   @keyframes fadeIn {
     0% {
       opacity: 0;
@@ -72,15 +52,6 @@
 :root {
   color-scheme: dark;
 
-  /*
-   * Um cinza só, do preto ao branco. Nenhum degrau puxa para o quente nem
-   * para o frio, porque viés de matiz é o que faz um monocromático parecer
-   * "quase colorido" em vez de decidido.
-   *
-   * Sem cor, quem separa as coisas é contraste, escala e espaço. Por isso a
-   * rampa tem poucos degraus e distância clara entre eles: cinza intermediário
-   * demais vira sujeira, e o texto passa a brigar com a linha ao lado.
-   */
   --preto: #000000;
   --bg: #0a0a0a;
   --panel: #101010;
@@ -94,11 +65,8 @@
   --text: #ededed;
   --branco: #ffffff;
 
-  /* O acento é o branco puro. Num site sem cor, destaque é o degrau que
-     ninguém mais ocupa, e ele só vale enquanto for raro. */
-  --accent: #ffffff;
-  --accent-soft: #d4d4d4;
-  --accent-cool: #b8b8b8;
+  /* O mesmo verde da página inicial. */
+  --accent: #0fb457;
 }
 
 html,
@@ -184,31 +152,9 @@ kbd {
   background: rgba(255, 255, 255, 0.04);
 }
 
-/* Syntax highlighting mínimo (usado em Cards3D e SnippetView) */
-.syn-k { color: #ffffff; }                  /* keyword (ambar quente) */
-.syn-s { color: #9a9a9a; }                  /* string (verde sutil)   */
-.syn-n { color: #ffffff; }                  /* number (ambar palido)  */
-.syn-c { color: #767676; font-style: italic; } /* comment              */
-.syn-t { color: #b8b8b8; }                  /* type / classname (azul-aco) */
-
 ::selection {
   background-color: rgba(255, 255, 255, 0.22);
   color: #ffffff;
-}
-
-@keyframes cardFloat {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-14px); }
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-4px); }
-  to   { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

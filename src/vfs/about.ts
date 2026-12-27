@@ -1,5 +1,5 @@
+import { SOBRE } from "../dados/sobre";
 import type { VFile } from "../types";
-import { SOBRE } from "../site/data";
 
 export const aboutMd: VFile = {
   path: "/sobre.md",
@@ -7,10 +7,9 @@ export const aboutMd: VFile = {
   language: "markdown",
   content: [
     `# ${SOBRE.nome}`,
-    `> ${SOBRE.cargo} | Java · Spring · Go · Python`,
+    `> ${SOBRE.cargo}`,
     ...SOBRE.longBio,
-    "## Como trabalho",
-    "Começo pelo modelo de ameaças, coloco os controles no código e na esteira, provo cada um com teste e explico o risco em linguagem de quem vai corrigir.",
-    "Número que aparece aqui foi medido no repositório. O que é demonstração ou simulação está indicado no card.",
+    "## Como eu trabalho",
+    "Antes do código, desenho quem usa, o que pode dar errado e o que não pode vazar. Entrego em partes pequenas, com teste. Depois ataco o que eu mesmo fiz, e cada falha encontrada vira um teste.",
   ].join("\n\n") + "\n",
 };
