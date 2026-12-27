@@ -8,7 +8,7 @@ const QUEBRADA_MS = 620;
 const CONSERTADA_MS = 900;
 
 interface Tira { x: number; v: number; estado: "inteira" | "quebrada" | "consertada"; desde: number; desvio: number }
-interface Opcoes { texto: string; cor: string; quebrada: string; consertada: string; altura: number; margem?: boolean; noTopo?: boolean; ritmo: number }
+interface Opcoes { texto: string; cor: string; quebrada: string; consertada: string; altura: number; margem?: boolean; noTopo?: boolean; estica?: number; ritmo: number }
 
 /**
  * Texto cortado em tiras horizontais. De tempos em tempos uma tira quebra,
@@ -58,7 +58,7 @@ export class Letreiro {
     const m = this.ctx.measureText(this.op.texto);
     const altoDoTexto = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
     const fx = (W - margem * 2) / m.width;
-    const fy = Math.min(H / (altoDoTexto + ENTRELINHA), fx * ESTICA_NO_MAXIMO);
+    const fy = Math.min(H / (altoDoTexto + ENTRELINHA), fx * (this.op.estica ?? ESTICA_NO_MAXIMO));
     this.inicio = (H - altoDoTexto * fy) / 2;
 
     const pintar = (cor: string) => {

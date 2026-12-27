@@ -9,7 +9,7 @@ const TECLAS: Record<string, Acao> = {
   KeyJ: "golpear", KeyX: "golpear", KeyF: "golpear", Enter: "golpear", KeyK: "impulso", ShiftLeft: "impulso", ShiftRight: "impulso",
 };
 const PAUSA_DA_QUEDA_S = 1.2;
-/** Com menos que isto na tela o jogo pausa, para ninguém perder vida sem ver. */
+/** Com menos que isto na tela o jogo termina e o botão de jogar volta. */
 const PARTE_VISIVEL = 0.35;
 
 export interface TextosDoJogo {
@@ -18,8 +18,11 @@ export interface TextosDoJogo {
   moedas: string;
 }
 
-/** Liga o mundo ao teclado, aos botões de toque e à tela. Devolve a função que desliga tudo. */
-export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: TextosDoJogo): () => void {
+/**
+ * Liga o mundo ao teclado, aos botões de toque e à tela. Quando a pessoa rola a página e o jogo
+ * sai de vista, desliga tudo e chama `aoSair`. Devolve a função que desliga antes disso.
+ */
+export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: TextosDoJogo, aoSair: () => void): () => void {
   const tela = area.querySelector("canvas")!;
   const placar = area.querySelector<HTMLElement>("[data-placar]")!;
   const aviso = area.querySelector<HTMLElement>("[data-aviso]")!;
@@ -32,7 +35,7 @@ export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: T
   let mundo = new Mundo();
   let anterior = 0;
   let sobra = 0;
-  let visivel = true;
+  let visto = false;
   let pedido = 0;
 
   const pedida = (acao: Acao) => apertadas.has(acao) || toques.has(acao);
@@ -68,7 +71,7 @@ export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: T
     rodar();
   };
   const rodar = () => {
-    if (pedido || !visivel || document.hidden || signal.aborted) return;
+    if (pedido || document.hidden || signal.aborted) return;
     pedido = requestAnimationFrame(quadro);
   };
   const apertar = (acao: Acao) => {
@@ -122,20 +125,24 @@ export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: T
   const tamanho = new ResizeObserver(() => desenho.ajustar());
   tamanho.observe(tela);
   const vista = new IntersectionObserver(([entrada]) => {
-    visivel = entrada.intersectionRatio >= PARTE_VISIVEL;
-    if (!visivel) apertadas.clear();
-    retomar();
+    if (entrada.intersectionRatio >= PARTE_VISIVEL) {
+      visto = true;
+    } else if (visto) {
+      desligar();
+      aoSair();
+    }
   }, { threshold: PARTE_VISIVEL });
   vista.observe(tela);
   document.addEventListener("visibilitychange", retomar, { signal });
-  desenho.ajustar();
-  tela.focus({ preventScroll: true });
-  retomar();
-
-  return () => {
+  const desligar = () => {
     fim.abort();
     tamanho.disconnect();
     vista.disconnect();
     cancelAnimationFrame(pedido);
   };
+  desenho.ajustar();
+  tela.focus({ preventScroll: true });
+  retomar();
+
+  return desligar;
 }

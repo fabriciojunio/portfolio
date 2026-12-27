@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { frasesDoIdioma } from "../pagina/frases";
 import { iniciarJogo, type Acao } from "../pagina/kaida/jogo";
 
@@ -8,21 +8,23 @@ const BOTOES: [Acao, string][] = [["esquerda", "◀"], ["direita", "▶"], ["gol
 /** A mesma fase da página inicial, com o mesmo código, dentro do painel da IDE. */
 export default function KaidaDemo() {
   const area = useRef<HTMLDivElement>(null);
+  const [terminou, setTerminou] = useState(false);
 
   useEffect(() => {
+    if (terminou) return;
     let parar: (() => void) | undefined;
     let desmontado = false;
     const arte = new Image();
     arte.src = "/img/kaida-folha.webp";
     void arte.decode().then(() => {
       if (desmontado || !area.current) return;
-      parar = iniciarJogo(area.current, arte, { mensagens: f.jogo, vida: f.jogoVida, moedas: f.jogoMoedas });
+      parar = iniciarJogo(area.current, arte, { mensagens: f.jogo, vida: f.jogoVida, moedas: f.jogoMoedas }, () => setTerminou(true));
     });
     return () => {
       desmontado = true;
       parar?.();
     };
-  }, []);
+  }, [terminou]);
 
   return (
     <div ref={area} className="font-mono text-[12.5px] text-[#c4c4c4]">
@@ -33,6 +35,11 @@ export default function KaidaDemo() {
           aria-label="Kaida, jogo de plataforma. Setas para andar, espaço para pular, J ou clique para golpear, Shift para o impulso, Esc para sair."
           className="absolute inset-0 w-full h-full [image-rendering:pixelated]"
         />
+        {terminou && (
+          <button type="button" onClick={() => setTerminou(false)} className="absolute inset-0 m-auto h-12 w-44 bg-[#10b35a] text-black font-semibold">
+            {f.jogarDeNovo}
+          </button>
+        )}
         <p data-placar className="absolute left-2 top-2 whitespace-pre text-white pointer-events-none" />
       </div>
       <p data-aviso role="status" className="mt-3 min-h-10 leading-relaxed">

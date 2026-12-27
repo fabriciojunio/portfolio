@@ -142,20 +142,20 @@ test("no celular os botões ficam parados e na tela, em pé e deitado", async ({
   for (const acao of ["esquerda", "direita", "golpear", "impulso", "pular"]) await expect(page.locator(`[data-acao=${acao}]`)).toBeInViewport({ ratio: 1 });
 });
 
-test("o jogo pausa quando sai da tela e continua de onde parou", async ({ page, isMobile }) => {
-  test.skip(isMobile, "a mesma regra vale para os dois");
+test("o jogo termina quando sai da tela, e o botão começa outro", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#jogar").click();
-  const quadro = () => page.locator("#jogo canvas").evaluate((c: HTMLCanvasElement) => c.toDataURL().length + c.toDataURL().slice(-4000));
+  const jogar = page.locator("#jogar");
+  const tela = page.locator("#jogo canvas");
+  await jogar.click();
+  await expect(tela).toBeVisible();
+  await expect(jogar).toBeHidden();
   await page.waitForTimeout(400);
-  const andando = await quadro();
-  await page.waitForTimeout(600);
-  expect(await quadro()).not.toEqual(andando);
-  await page.evaluate(() => scrollTo(0, 0));
-  await page.waitForTimeout(400);
-  const parado = await quadro();
-  await page.waitForTimeout(900);
-  expect(await quadro()).toEqual(parado);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect(tela).toBeHidden();
+  await expect(jogar).toHaveText("Jogar novamente");
+  await jogar.click();
+  await expect(tela).toBeVisible();
+  await expect(page.locator("[data-placar]")).toContainText("0/54");
 });
 
 test("a Kaida golpeia com J e com o clique do mouse, e o javali cai", async ({ page, isMobile }) => {
