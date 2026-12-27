@@ -1,8 +1,9 @@
-// Mostra quem visitou o portfólio: node scripts/visitas.mjs [dias] (precisa de VISITAS_DATABASE_URL)
-import { readFileSync } from "node:fs";
+// Mostra quem visitou o portfólio: npm run visitas -- [dias]. Para criar as tabelas: npm run visitas -- criar
+import { TABELAS } from "../db/visitas.mjs";
 
+const pedido = process.argv.at(-1);
 const endereco = process.env.VISITAS_DATABASE_URL;
-if (!endereco) throw new Error("Falta VISITAS_DATABASE_URL. Use: npx vercel env run -e production -- node scripts/visitas.mjs");
+if (!endereco) throw new Error("Falta VISITAS_DATABASE_URL. Use: npm run visitas");
 const servidor = new URL(endereco).host.replace(/^[^.]+\./, "api.");
 const consultar = async (query, params = []) => {
   const r = await fetch(`https://${servidor}/sql`, {
@@ -14,11 +15,11 @@ const consultar = async (query, params = []) => {
   return (await r.json()).rows;
 };
 
-if (process.argv[2] === "criar") {
-  for (const comando of readFileSync("db/visitas.sql", "utf-8").split(";").filter((c) => c.trim())) await consultar(comando);
+if (pedido === "criar") {
+  for (const comando of TABELAS) await consultar(comando);
   console.log("Tabelas prontas.");
 } else {
-  const dias = String(Number(process.argv[2]) || 7);
+  const dias = String(Number(pedido) || 7);
   const recorte = "FROM visitas WHERE dia > current_date - $1::int";
   const pessoas = "count(DISTINCT (dia, visitante))::int AS pessoas";
   const por = (campo, evento) => consultar(`SELECT ${campo}, ${pessoas} ${recorte} AND evento = '${evento}' GROUP BY 1 ORDER BY 2 DESC LIMIT 25`, [dias]);

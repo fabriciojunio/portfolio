@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "visitas": "vercel env run --environment production -- node.exe scripts/visitas.mjs",
     "paginas": "node scripts/gerar-paginas.mjs",
     "predev": "npm run paginas",
     "dev": "vite",
