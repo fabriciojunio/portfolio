@@ -6,10 +6,9 @@ const TROCA_DE_TELA_MS = 2800;
 const ESPERA_DA_IMAGEM_MS = 5000;
 const PAUSA_APOS_ERRO_MS = 800;
 const TENTATIVAS_DE_IMAGEM = 4;
-/** Uma tela de cada projeto da página, na ordem em que eles aparecem nela. */
+/** Projetos que estão nesta página e no LinkedIn, alternando sistema com tela e código. */
 export const TELAS = [
-  "vitrine", "conectagente", "cardiocam", "feira", "authcore", "brecha", "crivo", "kaida-menu",
-  "rastro", "caete", "aurora", "tentos", "atlas", "guarita", "alicerce",
+  "vitrine", "brecha", "conectagente", "crivo", "cardiocam", "rastro", "feira", "guarita", "authcore", "alicerce",
 ];
 /** Cantos do vidro na foto do notebook, em fração da largura e da altura. */
 const VIDRO = [[0.3458, 0.02838], [0.9708, 0.07178], [0.91696, 0.64382], [0.29763, 0.53809]];
