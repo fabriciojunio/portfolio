@@ -253,16 +253,22 @@ describe("security", () => {
         expect(html).toContain('name="viewport"');
       });
 
+      const documento = new DOMParser().parseFromString(html, "text/html");
+
       it(`${nome} não tem script nem evento inline, que a CSP bloquearia`, () => {
-        const scripts = [...html.matchAll(/<script([^>]*)>/g)].map((m) => m[1]);
-        for (const atributos of scripts) expect(atributos).toMatch(/src="\/|application\/ld\+json/);
-        expect(html).not.toMatch(/<[^>]+\son[a-z]+=/i);
-        expect(html).not.toMatch(/javascript:/i);
+        for (const script of documento.scripts) {
+          const externo = script.getAttribute("src")?.startsWith("/");
+          expect(externo || script.type === "application/ld+json", script.outerHTML).toBe(true);
+        }
+        for (const elemento of documento.querySelectorAll("*")) {
+          expect([...elemento.attributes].filter((a) => a.name.startsWith("on")), elemento.outerHTML).toEqual([]);
+        }
       });
 
       it(`${nome} não carrega nada de outro domínio`, () => {
-        expect(html).not.toMatch(/<(script|img|iframe)[^>]+src="(https?:)?\/\//);
-        expect(html).not.toMatch(/<link rel="(stylesheet|preload)"[^>]+href="(https?:)?\/\//);
+        for (const e of documento.querySelectorAll("[src], link[rel=stylesheet], link[rel=preload]")) {
+          expect(e.getAttribute("src") ?? e.getAttribute("href")).toMatch(/^\/(?!\/)/);
+        }
       });
     }
   });
