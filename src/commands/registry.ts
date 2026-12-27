@@ -64,7 +64,7 @@ export function runCommand(raw: string, ctx: CommandContext): CommandResult {
         lines: [
           `${SOBRE.nome}, ${SOBRE.cidade}`,
           SOBRE.cargo,
-          "Desenvolvedor BPMS na DIGIHUB · Ciência da Computação na UNISAGRADO",
+          "Desenvolvedor de Software e Consultor BPMS na DIGIHUB · Ciência da Computação na UNISAGRADO",
           "  github:   github.com/fabriciojunio",
           "  linkedin: linkedin.com/in/fabricio-junio-dias",
           "  e-mail:   junioad555@gmail.com",

@@ -10,7 +10,7 @@ export const profileJson: VFile = {
     nome: SOBRE.nome,
     cargo: SOBRE.cargo,
     cidade: SOBRE.cidade,
-    cargoAtual: "Desenvolvedor BPMS, DIGIHUB",
+    cargoAtual: "Desenvolvedor de Software | Consultor BPMS, DIGIHUB",
     formacao: "Ciência da Computação, UNISAGRADO (dezembro de 2027)",
     media: 8.7,
     tecnologias: Object.fromEntries(STACK.map((s) => [s.grupo, s.itens])),

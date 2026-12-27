@@ -4,7 +4,7 @@ export const SOBRE = {
   cidade: "Bauru, SP",
   bio: "Construo sistemas em Java e Spring Boot, coloco no ar e testo onde eles quebram antes que outra pessoa descubra.",
   longBio: [
-    "Desenvolvedor BPMS na DIGIHUB. Faço robôs Java e integrações REST na Lecom BPM, publicados por GitLab CI com SonarQube, e reviso a segurança de cada entrega: onde fica o segredo, como a entrada é validada e quem acessa o quê.",
+    "Desenvolvedor de software e consultor BPMS na DIGIHUB. Faço robôs Java e integrações REST na Lecom BPM, publicados por GitLab CI com SonarQube, e reviso a segurança de cada entrega: onde fica o segredo, como a entrada é validada e quem acessa o quê.",
     "Nos meus projetos construo o sistema inteiro: back-end em Java 21, Spring Boot e Kafka na Vitrine Bauru, com a Prefeitura, e identidade com Node.js e React no AuthCore. A segurança entra na esteira, com teste de intrusão e reteste de cada correção.",
     "Ciência da Computação na UNISAGRADO, com formatura em dezembro de 2027 e média 8,7. Fiz iniciação científica com o ConectAgente, selecionado pela Saruê, a incubadora da UNESP Bauru, e meu TCC é o Caeté, um assistente pessoal que só afirma o que consegue provar.",
   ],

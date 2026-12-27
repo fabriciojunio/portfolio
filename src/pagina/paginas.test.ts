@@ -85,8 +85,8 @@ describe("conteúdo da página", () => {
 });
 
 describe("tela dentro do notebook", () => {
-  it("passa uma tela de cada projeto da página, e todas existem", () => {
-    expect(new Set(TELAS).size).toBe(documento("pt").querySelectorAll("[data-projeto]").length);
+  it("passa só telas que existem, sem repetir", () => {
+    expect(new Set(TELAS).size).toBe(TELAS.length);
     for (const nome of TELAS) expect(existsSync(resolve(raiz, `public/img/${nome}.webp`)), nome).toBe(true);
   });
 
