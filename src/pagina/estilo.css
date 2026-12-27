@@ -170,6 +170,3 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:40px;m
 .jogando .jogo-tela{aspect-ratio:auto;height:calc(100svh - 88px)}
 .jogando .botoes{position:absolute;left:12px;right:12px;top:calc(100svh - 88px - 66px);margin:0}.botoes button{background:rgb(0 0 0/.62);border:1px solid rgb(255 255 255/.45)}}
 
-.historia{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:32px 64px;align-items:start}
-.retrato{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-@media(max-width:860px){.historia{grid-template-columns:1fr}.retrato{max-width:320px}}
