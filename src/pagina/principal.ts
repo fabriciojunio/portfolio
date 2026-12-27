@@ -41,13 +41,19 @@ function ligarJogo(): void {
   const botao = porId<HTMLButtonElement>("jogar");
   const area = porId("jogo");
   const arte = new Image();
+  const aviso = area.querySelector<HTMLElement>("[data-aviso]")!;
+  const ajuda = [...aviso.childNodes];
   const original = botao.textContent;
   let pronta = false;
   let pedido = false;
   const abrir = () => {
     area.classList.add("jogando");
-    iniciarJogo(area, arte, { mensagens: f.jogo, vida: f.jogoVida, moedas: f.jogoMoedas });
-    botao.remove();
+    iniciarJogo(area, arte, { mensagens: f.jogo, vida: f.jogoVida, moedas: f.jogoMoedas }, () => {
+      area.classList.remove("jogando");
+      aviso.replaceChildren(...ajuda);
+      botao.disabled = false;
+      botao.textContent = f.jogarDeNovo;
+    });
     if (matchMedia("(pointer: coarse)").matches) area.scrollIntoView({ block: "start" });
   };
   const baixar = () => {
@@ -119,7 +125,7 @@ async function pintarLetreiros(): Promise<void> {
   await document.fonts.load('900 200px "FJ Poster"', `FABRÍCIO${media}`).catch(() => undefined);
   const [verde, vermelho] = [cor("--verde"), cor("--vermelho")];
   new Letreiro(porId<HTMLCanvasElement>("nome"), { texto: "FABRÍCIO", cor: verde, quebrada: vermelho, consertada: "#fff", altura: 20, margem: true, noTopo: true, ritmo: 1300 });
-  new Letreiro(porId<HTMLCanvasElement>("nota"), { texto: media, cor: "#000", quebrada: "#fff", consertada: "#fff", altura: 22, ritmo: 1700 });
+  new Letreiro(porId<HTMLCanvasElement>("nota"), { texto: media, cor: "#000", quebrada: "#fff", consertada: "#fff", altura: 22, estica: 1, ritmo: 1700 });
 }
 
 ligarNotebook();

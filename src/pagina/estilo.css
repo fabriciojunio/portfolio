@@ -103,8 +103,8 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:40px;m
 .triplo h3{font:650 17px/1.35 var(--texto);text-transform:none;letter-spacing:0;color:var(--verde);margin:26px 0 8px}.triplo h3:first-of-type{margin-top:0}.triplo dl{margin:0}.triplo p+p{margin-top:6px}
 .passo{list-style:none;margin:0;padding:0;position:relative}.passo::before{content:"";position:absolute;left:25px;top:20px;bottom:60px;width:1px;background:#4a4a4a}
 .passo li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding-bottom:28px;position:relative}.passo svg{width:52px;height:52px;background:var(--painel);stroke:var(--verde);fill:none;stroke-width:1.6}.passo h3{margin:4px 0 4px;color:#fff}.passo p{color:#cfcfcf;font-size:16px;line-height:1.5}
-.verdao{background:var(--verde);color:#000;display:flex;flex-direction:column;justify-content:space-between;gap:24px;border:0!important}#nota{display:block;width:100%;height:clamp(220px,24vw,360px);touch-action:pan-y;cursor:crosshair}.verdao p{font-weight:600}
-@media(max-width:1000px){.triplo{grid-template-columns:1fr}.triplo>div,.triplo>div:first-child{padding:48px var(--gut)}.triplo>div+div{border-left:0;border-top:1px solid #333}#nota{height:min(60vw,380px)}}
+.verdao{background:var(--verde);color:#000;display:flex;flex-direction:column;justify-content:space-between;gap:24px;border:0!important}#nota{display:block;width:100%;height:clamp(150px,15vw,220px);touch-action:pan-y;cursor:crosshair}.verdao p{font-weight:600}
+@media(max-width:1000px){.triplo{grid-template-columns:1fr}.triplo>div,.triplo>div:first-child{padding:48px var(--gut)}.triplo>div+div{border-left:0;border-top:1px solid #333}#nota{height:min(44vw,260px)}}
 
 .auto{background:var(--painel)}
 .auto details{border-top:1px solid #4a4a4a}.auto details:last-child{border-bottom:1px solid #4a4a4a}
@@ -152,7 +152,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:40px;m
 .jogo-tela{position:relative;background:#0b1420 url(/img/kaida-1.webp) center/cover;aspect-ratio:16/9;display:grid;place-items:center;image-rendering:pixelated}
 .jogo-tela canvas{position:absolute;inset:0;width:100%;height:100%;display:none;image-rendering:pixelated;touch-action:manipulation}
 .jogando .jogo-tela{background-image:none}
-.jogando .jogo-tela canvas{display:block}
+.jogando .jogo-tela canvas{display:block}.jogando #jogar{display:none}
 .jogo-tela .btn{background:var(--verde);min-width:180px;min-height:60px;font-size:20px;position:relative}
 .placar{position:absolute;left:12px;top:10px;font:600 13px/1.4 var(--codigo);white-space:pre;text-shadow:0 1px 0 #000,0 0 6px #000;pointer-events:none}
 .jogo{position:relative;scroll-margin-top:8px}

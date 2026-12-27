@@ -17,6 +17,7 @@ export interface Frases {
   copiado: string;
   copieAcima: string;
   jogoCarregando: string;
+  jogarDeNovo: string;
   jogoVida: string;
   jogoMoedas: string;
   jogo: Partial<Record<Evento, string>>;
@@ -45,6 +46,7 @@ const pt: Frases = {
   copiado: "E-mail copiado",
   copieAcima: "Selecione o e-mail abaixo",
   jogoCarregando: "Carregando o jogo",
+  jogarDeNovo: "Jogar novamente",
   jogoVida: "Vida",
   jogoMoedas: "Moedas",
   jogo: {
@@ -84,6 +86,7 @@ const en: Frases = {
   copiado: "E-mail copied",
   copieAcima: "Select the e-mail below",
   jogoCarregando: "Loading the game",
+  jogarDeNovo: "Play again",
   jogoVida: "Health",
   jogoMoedas: "Coins",
   jogo: {
@@ -123,6 +126,7 @@ const es: Frases = {
   copiado: "Correo copiado",
   copieAcima: "Selecciona el correo de abajo",
   jogoCarregando: "Cargando el juego",
+  jogarDeNovo: "Jugar de nuevo",
   jogoVida: "Vida",
   jogoMoedas: "Monedas",
   jogo: {
