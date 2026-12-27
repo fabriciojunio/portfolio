@@ -56,3 +56,13 @@ O CI roda auditoria de dependências, lint, testes e build. O fluxo de seguranç
 A arte do Kaida é do pacote Legacy Fantasy, de Anokolisa. As capturas usam também o Stringstar Fields.
 
 Autor: [Fabrício Júnio](https://github.com/fabriciojunio).
+
+## Contador de visitas
+
+`api/visita.ts` conta quem entrou, de onde veio e o que clicou, sem cookie e sem guardar IP ou nome. O código
+que separa um visitante do outro usa um sal aleatório que vale um dia e é apagado. A regra está em
+`src/visitas/regras.ts` e a tabela em `db/visitas.sql`. Para ver o resumo:
+
+```bash
+npx vercel env run -e production -- node scripts/visitas.mjs 7
+```

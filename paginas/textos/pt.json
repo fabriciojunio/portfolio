@@ -172,5 +172,6 @@
   "resultadoTexto": "Foi quanto caiu o tempo do cadastro de endereços na Nexum, depois da integração que fiz com o IBGE.",
   "periodo4": "Julho a outubro de 2026",
   "cargo4": "Desenvolvedor back-end, Vitrine Bauru",
-  "cargo4Texto": "Projeto de extensão do UNISAGRADO com a Prefeitura de Bauru. Fiz os serviços em Java 21 e Spring Boot, com Kafka, PostgreSQL e login seguro."
+  "cargo4Texto": "Projeto de extensão do UNISAGRADO com a Prefeitura de Bauru. Fiz os serviços em Java 21 e Spring Boot, com Kafka, PostgreSQL e login seguro.",
+  "rodapeVisitas": "Conto as visitas sem cookie e sem guardar IP ou nome."
 }

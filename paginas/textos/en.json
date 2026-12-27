@@ -172,5 +172,6 @@
   "resultadoTexto": "That is how much faster address registration became at Nexum after the IBGE integration I built.",
   "periodo4": "July to October 2026",
   "cargo4": "Back-end developer, Vitrine Bauru",
-  "cargo4Texto": "A university outreach project with the city of Bauru. I built the Java 21 and Spring Boot services, with Kafka, PostgreSQL and secure login."
+  "cargo4Texto": "A university outreach project with the city of Bauru. I built the Java 21 and Spring Boot services, with Kafka, PostgreSQL and secure login.",
+  "rodapeVisitas": "I count visits without cookies and without storing IPs or names."
 }

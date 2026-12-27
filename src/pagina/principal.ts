@@ -3,6 +3,7 @@ import { desenharResultados, ligarBanco, ligarFilaDeVisitas, ligarPedidos, ligar
 import { frasesDoIdioma } from "./frases";
 import { insistir, ligarNotebook, montarFatias } from "./imagens";
 import { iniciarJogo } from "./kaida/jogo";
+import { ligarContador } from "../visitas/contar";
 import { Letreiro } from "./letreiro";
 
 const EMAIL = "junioad555@gmail.com";
@@ -133,4 +134,5 @@ ligarVale();
 ligarJogo();
 ligarEmail();
 adiantarIde();
+ligarContador();
 void pintarLetreiros();

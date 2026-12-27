@@ -26,3 +26,7 @@ test-results/
 /index.html
 /en/
 /es/
+
+.vercel
+.env*
+!.env.example
