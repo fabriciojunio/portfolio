@@ -51,6 +51,27 @@ function ligarJogo(): void {
   });
 }
 
+/** Baixa a IDE assim que alguém encosta num link para ela, e o clique abre na hora. */
+function adiantarIde(): void {
+  const baixar = async () => {
+    const html = await fetch("/lab").then((r) => r.text()).catch(() => "");
+    const pagina = new DOMParser().parseFromString(html, "text/html");
+    for (const e of pagina.querySelectorAll<HTMLScriptElement | HTMLLinkElement>("script[src], link[rel=modulepreload], link[rel=stylesheet]")) {
+      const link = document.createElement("link");
+      link.rel = "prefetch";
+      link.href = e.getAttribute("src") ?? e.getAttribute("href")!;
+      document.head.append(link);
+    }
+  };
+  let feito = false;
+  const aoEncostar = ({ target }: Event) => {
+    if (feito || !(target as Element).closest?.('a[href^="/lab"]')) return;
+    feito = true;
+    void baixar();
+  };
+  for (const evento of ["pointerover", "touchstart", "focusin"]) addEventListener(evento, aoEncostar, { passive: true });
+}
+
 function ligarEmail(): void {
   const botao = porId("copiar");
   const original = botao.textContent;
@@ -84,4 +105,5 @@ desenharResultados(f);
 ligarVale();
 ligarJogo();
 ligarEmail();
+adiantarIde();
 void pintarLetreiros();

@@ -30,13 +30,13 @@ export default function KaidaDemo() {
         <canvas
           tabIndex={0}
           role="application"
-          aria-label="Kaida, jogo de plataforma. Setas para andar, espaço para pular, J para golpear, Shift para o impulso, Esc para sair."
+          aria-label="Kaida, jogo de plataforma. Setas para andar, espaço para pular, J ou clique para golpear, Shift para o impulso, Esc para sair."
           className="absolute inset-0 w-full h-full [image-rendering:pixelated]"
         />
         <p data-placar className="absolute left-2 top-2 whitespace-pre text-white pointer-events-none" />
       </div>
       <p data-aviso role="status" className="mt-3 min-h-10 leading-relaxed">
-        Setas andam, espaço pula, J golpeia e Shift dá o impulso.
+        Setas ou A e D andam, espaço pula, J ou clique do mouse golpeia. O Shift dá o impulso depois da primeira luz.
       </p>
       <div className="hidden pointer-coarse:flex gap-1.5 select-none" aria-hidden="true">
         {BOTOES.map(([acao, rotulo]) => (

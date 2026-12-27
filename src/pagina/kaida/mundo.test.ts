@@ -102,6 +102,25 @@ describe("javali", () => {
     expect(mundo.javalis).toHaveLength(0);
   });
 
+  it("avisa quando o golpe pega e quando derrota", () => {
+    const mundo = frente();
+    mundo.kaida.x = mundo.javalis[0].x - 2;
+    expect(rodar(mundo, 0.2, { golpear: true })).toContain("acertou");
+    mundo.javalis[0].vida = 1;
+    mundo.kaida.invulneravel = 9;
+    mundo.kaida.x = mundo.javalis[0].x - 2;
+    rodar(mundo, 0.2);
+    expect(rodar(mundo, 0.2, { golpear: true })).toContain("derrotou");
+  });
+
+  it("guarda o golpe pedido no meio de outro e solta logo depois", () => {
+    const mundo = semJavalis();
+    rodar(mundo, 0.1, { golpear: true });
+    rodar(mundo, 0.04);
+    expect(rodar(mundo, PASSO, { golpear: true })).not.toContain("golpe");
+    expect(rodar(mundo, 0.3)).toContain("golpe");
+  });
+
   it("sem vida, a Kaida cai e recomeça no último descanso", () => {
     const mundo = frente();
     mundo.kaida.vida = 1;

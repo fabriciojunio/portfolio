@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { montarPagina, paginas } from "../../scripts/gerar-paginas.mjs";
 import { PROJETOS } from "../dados/projetos";
-import { matrizDeEncaixe } from "./imagens";
+import { matrizDeEncaixe, TELAS } from "./imagens";
 import { frasesDoIdioma } from "./frases";
 
 const raiz = resolve(import.meta.dirname, "../..");
@@ -76,6 +76,11 @@ describe("conteúdo da página", () => {
 });
 
 describe("tela dentro do notebook", () => {
+  it("passa uma tela de cada projeto da página, e todas existem", () => {
+    expect(new Set(TELAS).size).toBe(documento("pt").querySelectorAll("[data-projeto]").length);
+    for (const nome of TELAS) expect(existsSync(resolve(raiz, `public/img/${nome}.webp`)), nome).toBe(true);
+  });
+
   it("leva cada canto da tela ao canto do vidro", () => {
     const cantos = [[10, 20], [210, 40], [190, 160], [5, 140]];
     const m = matrizDeEncaixe(cantos, 100, 50);

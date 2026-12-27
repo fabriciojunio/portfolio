@@ -6,7 +6,7 @@ export type Acao = "esquerda" | "direita" | "descer" | "pular" | "golpear" | "im
 const TECLAS: Record<string, Acao> = {
   ArrowLeft: "esquerda", KeyA: "esquerda", ArrowRight: "direita", KeyD: "direita",
   ArrowDown: "descer", KeyS: "descer", ArrowUp: "pular", KeyW: "pular", Space: "pular",
-  KeyJ: "golpear", KeyX: "golpear", KeyK: "impulso", ShiftLeft: "impulso", ShiftRight: "impulso",
+  KeyJ: "golpear", KeyX: "golpear", KeyF: "golpear", Enter: "golpear", KeyK: "impulso", ShiftLeft: "impulso", ShiftRight: "impulso",
 };
 const PAUSA_DA_QUEDA_S = 1.2;
 
@@ -23,6 +23,8 @@ export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: T
   const aviso = area.querySelector<HTMLElement>("[data-aviso]")!;
   const desenho = new Desenho(tela, arte);
   const apertadas = new Set<Acao>();
+  /** Toques desde o último passo: um toque mais curto que um quadro também vale. */
+  const toques = new Set<Acao>();
   const fim = new AbortController();
   const { signal } = fim;
   let mundo = new Mundo();
@@ -31,12 +33,13 @@ export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: T
   let visivel = true;
   let pedido = 0;
 
+  const pedida = (acao: Acao) => apertadas.has(acao) || toques.has(acao);
   const comandos = (): Comandos => ({
     x: (Number(apertadas.has("direita")) - Number(apertadas.has("esquerda"))) as Comandos["x"],
-    pular: apertadas.has("pular"),
-    descer: apertadas.has("descer"),
-    golpear: apertadas.has("golpear"),
-    impulso: apertadas.has("impulso"),
+    pular: pedida("pular"),
+    descer: pedida("descer"),
+    golpear: pedida("golpear"),
+    impulso: pedida("impulso"),
   });
 
   const mostrar = () => {
@@ -55,6 +58,7 @@ export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: T
         const mensagem = textos.mensagens[evento];
         if (mensagem) aviso.textContent = mensagem;
       }
+      toques.clear();
       if (mundo.kaida.estado === "morta" && mundo.kaida.tempo > PAUSA_DA_QUEDA_S) mundo.recomecar();
     }
     desenho.quadro(mundo, dt);
@@ -64,6 +68,11 @@ export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: T
   const rodar = () => {
     if (pedido || !visivel || document.hidden || signal.aborted) return;
     pedido = requestAnimationFrame(quadro);
+  };
+  const apertar = (acao: Acao) => {
+    if (mundo.terminou && acao === "golpear") mundo = new Mundo();
+    apertadas.add(acao);
+    toques.add(acao);
   };
   const retomar = () => {
     anterior = performance.now();
@@ -79,21 +88,26 @@ export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: T
     const acao = TECLAS[evento.code];
     if (!acao || evento.target !== tela) return;
     evento.preventDefault();
-    if (mundo.terminou && acao === "golpear" && !evento.repeat) mundo = new Mundo();
-    apertadas.add(acao);
+    // A repetição só conta se a tecla já vinha apertada de antes de o jogo carregar.
+    if (!apertadas.has(acao)) apertar(acao);
   }, { signal });
   area.addEventListener("keyup", (evento) => {
     const acao = TECLAS[evento.code];
     if (acao) apertadas.delete(acao);
   }, { signal });
   tela.addEventListener("blur", () => apertadas.clear(), { signal });
+  // Com mouse, clicar na tela golpeia. No toque isso fica com os botões, para não atrapalhar a rolagem.
+  tela.addEventListener("pointerdown", (evento) => {
+    if (evento.pointerType !== "mouse" || evento.button !== 0) return;
+    apertar("golpear");
+    apertadas.delete("golpear");
+  }, { signal });
   for (const botao of area.querySelectorAll<HTMLElement>("[data-acao]")) {
     const acao = botao.dataset.acao as Acao;
     const soltar = () => apertadas.delete(acao);
     botao.addEventListener("pointerdown", (evento) => {
       evento.preventDefault();
-      if (mundo.terminou && acao === "golpear") mundo = new Mundo();
-      apertadas.add(acao);
+      apertar(acao);
     }, { signal });
     for (const evento of ["pointerup", "pointercancel", "pointerleave"]) botao.addEventListener(evento, soltar, { signal });
     botao.addEventListener("contextmenu", (evento) => evento.preventDefault(), { signal });
