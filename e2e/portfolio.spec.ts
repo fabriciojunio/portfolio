@@ -40,7 +40,7 @@ test("o notebook troca de projeto mesmo com os efeitos do sistema desligados", a
   const naTela = page.locator("#visor img.on");
   await expect(naTela).toHaveAttribute("src", "/img/vitrine.webp");
   await expect(naTela).toHaveAttribute("src", "/img/brecha.webp", { timeout: 8000 });
-  await expect(naTela).toHaveAttribute("src", "/img/cardiocam.webp", { timeout: 8000 });
+  await expect(naTela).toHaveAttribute("src", "/img/conectagente.webp", { timeout: 8000 });
 });
 
 test("o notebook aparece mesmo quando a imagem trava ou falha no caminho", async ({ page }) => {
