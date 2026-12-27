@@ -3,7 +3,11 @@ import { porId, semMovimento, sorteio } from "./comum";
 const LARGURA_DA_TELA = 1264;
 const ALTURA_DA_TELA = 800;
 const TROCA_DE_TELA_MS = 2800;
-const TELAS = ["vitrine", "conectagente", "feira", "kaida-menu", "authcore"];
+/** Uma tela de cada projeto da página, na ordem em que eles aparecem nela. */
+export const TELAS = [
+  "vitrine", "conectagente", "cardiocam", "feira", "authcore", "brecha", "crivo", "kaida-menu",
+  "rastro", "caete", "aurora", "tentos", "atlas", "guarita", "alicerce",
+];
 /** Cantos do vidro na foto do notebook, em fração da largura e da altura. */
 const VIDRO = [[0.3458, 0.02838], [0.9708, 0.07178], [0.91696, 0.64382], [0.29763, 0.53809]];
 
@@ -98,23 +102,31 @@ export function ligarNotebook(): void {
     visor.style.transform = `matrix3d(${matrizDeEncaixe(cantos, LARGURA_DA_TELA, ALTURA_DA_TELA).join(",")})`;
   }).observe(figura);
 
-  const telas = TELAS.map((nome, i) => {
+  const telas = TELAS.map(() => {
     const imagem = new Image(LARGURA_DA_TELA, ALTURA_DA_TELA);
     imagem.alt = "";
-    imagem.src = `/img/${nome}.webp`;
-    if (i === 0) imagem.className = "on";
     return imagem;
   });
+  // São quinze imagens: cada uma só é baixada quando a anterior entra na tela.
+  const carregar = (i: number) => {
+    if (!telas[i].src) telas[i].src = `/img/${TELAS[i]}.webp`;
+  };
+  carregar(0);
+  telas[0].className = "on";
   visor.append(...telas);
 
   let atual = 0;
   let visivel = true;
   new IntersectionObserver(([e]) => (visivel = e.isIntersecting)).observe(figura);
   setInterval(() => {
-    if (!visivel || document.hidden || semMovimento.matches) return;
+    if (!visivel || document.hidden) return;
+    const proxima = (atual + 1) % telas.length;
+    carregar(proxima);
+    if (!telas[proxima].complete) return;
     telas.forEach((t) => t.classList.remove("era"));
     telas[atual].className = "era";
-    atual = (atual + 1) % telas.length;
-    telas[atual].className = "on";
+    telas[proxima].className = "on";
+    atual = proxima;
+    carregar((atual + 1) % telas.length);
   }, TROCA_DE_TELA_MS);
 }

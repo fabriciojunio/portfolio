@@ -34,6 +34,15 @@ for (const [caminho, cargo] of [
   });
 }
 
+test("o notebook troca de projeto mesmo com os efeitos do sistema desligados", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const naTela = page.locator("#visor img.on");
+  await expect(naTela).toHaveAttribute("src", "/img/vitrine.webp");
+  await expect(naTela).toHaveAttribute("src", "/img/conectagente.webp", { timeout: 8000 });
+  await expect(naTela).toHaveAttribute("src", "/img/cardiocam.webp", { timeout: 8000 });
+});
+
 test("cabe em telas de 320 px sem rolar para o lado", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   for (const caminho of ["/", "/en", "/es"]) {
