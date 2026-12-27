@@ -3,6 +3,9 @@ import { porId, semMovimento, sorteio } from "./comum";
 const LARGURA_DA_TELA = 1264;
 const ALTURA_DA_TELA = 800;
 const TROCA_DE_TELA_MS = 2800;
+const ESPERA_DA_IMAGEM_MS = 5000;
+const PAUSA_APOS_ERRO_MS = 800;
+const TENTATIVAS_DE_IMAGEM = 4;
 /** Uma tela de cada projeto da página, na ordem em que eles aparecem nela. */
 export const TELAS = [
   "vitrine", "conectagente", "cardiocam", "feira", "authcore", "brecha", "crivo", "kaida-menu",
@@ -93,10 +96,46 @@ export function matrizDeEncaixe(cantos: number[][], W: number, H: number): numbe
   ];
 }
 
+/**
+ * Pede a imagem de novo quando ela falha ou trava no meio do caminho, o que acontece em rede ruim.
+ * O endereço ganha um número para o navegador não esperar pelo pedido que travou.
+ */
+export function insistir(imagem: HTMLImageElement, aoChegar: () => void = () => undefined): void {
+  const endereco = imagem.src;
+  const chegou = () => imagem.complete && imagem.naturalWidth > 0;
+  let tentativa = 0;
+  let espera = 0;
+  const vigiar = () => {
+    clearTimeout(espera);
+    if (tentativa < TENTATIVAS_DE_IMAGEM) espera = window.setTimeout(pedirDeNovo, ESPERA_DA_IMAGEM_MS * (tentativa + 1));
+  };
+  const pedirDeNovo = () => {
+    if (chegou() || tentativa >= TENTATIVAS_DE_IMAGEM) return;
+    tentativa += 1;
+    imagem.src = `${endereco}?t=${tentativa}`;
+    vigiar();
+  };
+  imagem.addEventListener("load", () => {
+    clearTimeout(espera);
+    imagem.style.visibility = "";
+    aoChegar();
+  });
+  imagem.addEventListener("error", () => {
+    imagem.style.visibility = "hidden";
+    clearTimeout(espera);
+    espera = window.setTimeout(pedirDeNovo, PAUSA_APOS_ERRO_MS);
+  });
+  if (chegou()) aoChegar();
+  else if (imagem.complete) pedirDeNovo();
+  else vigiar();
+}
+
 /** Notebook da capa, com as telas dos projetos passando dentro do vidro. */
 export function ligarNotebook(): void {
   const figura = porId("figura");
   const visor = porId("visor");
+  visor.hidden = true;
+  insistir(figura.querySelector("img")!, () => (visor.hidden = false));
   new ResizeObserver(() => {
     const cantos = VIDRO.map(([x, y]) => [x * figura.clientWidth, y * figura.clientHeight]);
     visor.style.transform = `matrix3d(${matrizDeEncaixe(cantos, LARGURA_DA_TELA, ALTURA_DA_TELA).join(",")})`;
@@ -109,7 +148,9 @@ export function ligarNotebook(): void {
   });
   // São quinze imagens: cada uma só é baixada quando a anterior entra na tela.
   const carregar = (i: number) => {
-    if (!telas[i].src) telas[i].src = `/img/${TELAS[i]}.webp`;
+    if (telas[i].src) return;
+    telas[i].src = `/img/${TELAS[i]}.webp`;
+    insistir(telas[i]);
   };
   carregar(0);
   telas[0].className = "on";
@@ -122,7 +163,7 @@ export function ligarNotebook(): void {
     if (!visivel || document.hidden) return;
     const proxima = (atual + 1) % telas.length;
     carregar(proxima);
-    if (!telas[proxima].complete) return;
+    if (!telas[proxima].naturalWidth || !telas[proxima].complete) return;
     telas.forEach((t) => t.classList.remove("era"));
     telas[atual].className = "era";
     telas[proxima].className = "on";
