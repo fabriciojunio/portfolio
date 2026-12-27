@@ -1,5 +1,6 @@
+import { PROJETOS } from "../dados/projetos";
+import { SOBRE, STACK } from "../dados/sobre";
 import type { VFile } from "../types";
-import { SOBRE, STACK_GROUPS, PROJETOS_DESTAQUE, PROJETOS_SEGURANCA } from "../site/data";
 
 export const profileJson: VFile = {
   path: "/perfil.json",
@@ -9,16 +10,12 @@ export const profileJson: VFile = {
     nome: SOBRE.nome,
     cargo: SOBRE.cargo,
     cidade: SOBRE.cidade,
-    empresa: "DIGIHUB Tecnologia",
-    disponibilidade: "Disponível",
-    cargoAtual: "Analista de Sistemas",
-    foco: "Desenvolvimento back-end e segurança de aplicações (AppSec)",
-    formacao: "Ciência da Computação, UNISAGRADO (2027)",
-    trabalho: STACK_GROUPS.filter(g => g.label === "trabalho").flatMap(g => g.items),
-    seguranca: STACK_GROUPS.filter(g => ["appsec", "ferramentas", "identidade", "nuvem", "ia", "privacidade"].includes(g.label)).flatMap(g => g.items),
-    destaques: PROJETOS_DESTAQUE.map(p => ({ nome: p.name, resumo: p.oneLine })),
-    projetosDeSeguranca: PROJETOS_SEGURANCA.map(p => ({ nome: p.name, resumo: p.oneLine })),
-    idiomas: ["Português nativo", "Inglês intermediário"],
+    cargoAtual: "Desenvolvedor BPMS, DIGIHUB",
+    formacao: "Ciência da Computação, UNISAGRADO (dezembro de 2027)",
+    media: 8.7,
+    tecnologias: Object.fromEntries(STACK.map((s) => [s.grupo, s.itens])),
+    projetos: PROJETOS.map((p) => p.nome),
+    idiomas: ["Português nativo", "Inglês básico", "Espanhol básico"],
     contato: SOBRE.contato,
   }, null, 2) + "\n",
 };

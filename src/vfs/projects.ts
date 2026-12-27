@@ -1,30 +1,24 @@
-import { PROJECTS } from "../site/data";
+import { PROJETOS } from "../dados/projetos";
 import type { RunKind, VFile } from "../types";
 
-const SIMULACOES: Partial<Record<string, RunKind>> = {
-  permaneia: "fuzzy-evasao",
-  cardiocam: "rppg",
-  contaflux: "contagem-de-linha",
-  jis: "vagas-score",
-  kaida: "pulo",
-  bicudo: "impulso",
-};
+const GITHUB = "https://github.com/fabriciojunio";
+const SIMULACOES: Partial<Record<string, RunKind>> = { cardiocam: "rppg", kaida: "jogo" };
+const TRECHOS = import.meta.glob<string>("../dados/trechos/*", { query: "?raw", import: "default", eager: true });
 
-export const projectFiles: VFile[] = PROJECTS.map(p => ({
-  path: p.idePath,
-  name: p.idePath.split("/").at(-1)!,
-  language: p.snippetLang,
-  content: p.snippet,
+export const projectFiles: VFile[] = PROJETOS.map((p) => ({
+  path: `/projetos/${p.arquivo}`,
+  name: p.arquivo,
+  language: p.linguagem,
+  content: TRECHOS[`../dados/trechos/${p.arquivo}`],
   runnable: SIMULACOES[p.slug],
   meta: {
-    project: p.name,
-    presentationOnly: p.presentationOnly,
-    source: p.sourcePath && p.github ? `${p.github}/blob/${encodeURIComponent(p.sourceBranch ?? "produção")}/${p.sourcePath}` : undefined,
-    github: p.github ?? undefined,
+    project: p.nome,
+    role: p.papel,
+    stack: p.tecnologias,
+    page: `/#${p.slug}`,
+    github: `${GITHUB}/${p.repositorio}`,
+    source: `${GITHUB}/${p.repositorio}/blob/${encodeURIComponent(p.branch ?? "produção")}/${p.origem}`,
     demo: p.demo,
-    demoAcesso: p.demoAcesso,
-    demoNote: p.demoNote,
-    stack: p.stack,
-    role: p.role,
+    demoNote: p.nota,
   },
 }));

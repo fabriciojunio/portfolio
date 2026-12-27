@@ -1,96 +1,129 @@
-import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
 
-test("segurança primeiro, destaques e expansão dos acadêmicos", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("pageerror", e => errors.push(e.message));
-  await page.goto("/");
-  await expect(page).toHaveTitle(/Desenvolvedor Back-end · AppSec/);
-  await expect(page.getByText("Desenvolvedor Back-end · AppSec", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("Disponível", { exact: true })).toBeVisible();
-  await page.screenshot({ path: test.info().outputPath("inicio.png"), animations: "disabled" });
-  await expect(page.getByRole("link", { name: /LinkedIn in\/fabricio-junio-dias/ })).toHaveAttribute("href", "https://www.linkedin.com/in/fabricio-junio-dias/");
-  const seguranca = page.getByRole("heading", { level: 3, name: "Segurança de aplicações", exact: true });
-  const destaques = page.getByRole("heading", { level: 3, name: "Destaques", exact: true });
-  expect((await seguranca.boundingBox())!.y).toBeLessThan((await destaques.boundingBox())!.y);
-  const brecha = page.locator("#work-brecha");
-  await brecha.getByRole("button").first().click();
-  await expect(brecha.getByText("segurança aplicada")).toBeVisible();
-  await expect(brecha.getByRole("link", { name: /código no GitHub/ })).toHaveAttribute("href", "https://github.com/fabriciojunio/brecha");
-  const vitrine = page.locator("#work-vitrine-bauru");
-  await vitrine.getByRole("button").first().click();
-  await expect(vitrine.getByText(/Secretaria Municipal de Desenvolvimento Econômico, Turismo e Inovação/)).toBeVisible();
-  await expect(page.locator("#work-conectagente").getByRole("button").first()).toContainText("selecionado para a Saruê");
-  await expect(page.locator("#work-permaneia")).toBeHidden();
-  await page.getByRole("button", { name: /Outros projetos e trabalhos acadêmicos/ }).click();
-  await expect(page.locator("#work-permaneia")).toBeVisible();
-  const almanaque = page.locator("#work-almanaque");
-  await almanaque.getByRole("button").first().click();
-  await expect(almanaque.getByRole("link", { name: /explorar código na IDE/ })).toHaveAttribute("href", "/lab?arquivo=%2Fprojetos%2Falmanaque.php");
-  await page.getByRole("button", { name: /Outros projetos e trabalhos acadêmicos/ }).click();
-  await expect(page.locator("#work-permaneia")).toBeHidden();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  expect(errors).toEqual([]);
-  await page.locator("#trabalho").scrollIntoViewIfNeeded();
-  await page.screenshot({ path: test.info().outputPath("projetos.png"), animations: "disabled" });
-});
+function errosDaPagina(page: Page): string[] {
+  const erros: string[] = [];
+  page.on("pageerror", (e) => erros.push(e.message));
+  page.on("console", (m) => m.type() === "error" && erros.push(m.text()));
+  return erros;
+}
 
-test("o crivo abre em Go na IDE com o trecho real", async ({ page }) => {
-  await page.goto("/lab?arquivo=%2Fprojetos%2Fcrivo.go");
-  await expect(page.getByRole("status", { name: "Inicializando IDE" })).toBeHidden();
-  await expect(page.getByText("crivo.go").first()).toBeVisible();
-});
-
-test("a IDE abre o projeto solicitado sem painel de execução indevido", async ({ page, isMobile }) => {
-  const errors: string[] = [];
-  page.on("pageerror", e => errors.push(e.message));
-  await page.goto("/lab?arquivo=%2Fprojetos%2Falmanaque.php&run=1");
-  await expect(page.getByText("Almanaque", { exact: true })).toBeVisible();
-  await expect(page.locator(".monaco-editor")).toBeVisible();
-  await expect(page.getByRole("status", { name: "Inicializando IDE" })).toBeHidden();
-  await expect(page.getByRole("complementary", { name: "Painel de execução" })).toHaveCount(0);
-  await expect(page.getByRole("dialog", { name: "Bem-vindo" })).toHaveCount(0);
-  if (isMobile) {
-    const details = page.getByRole("button", { name: "Detalhes do projeto" });
-    await expect(details).toHaveAttribute("aria-expanded", "false");
-    await details.click();
-    await expect(page.getByText(/A busca publicada usa o banco/)).toBeVisible();
-    await page.getByRole("button", { name: "Recolher detalhes" }).click();
-    await expect(page.getByText(/A busca publicada usa o banco/)).toBeHidden();
+async function rolarTudo(page: Page): Promise<void> {
+  const altura = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < altura; y += 700) {
+    await page.evaluate((v) => scrollTo(0, v), y);
+    await page.waitForTimeout(40);
   }
-  expect(errors).toEqual([]);
-  await page.screenshot({ path: test.info().outputPath("ide.png"), animations: "disabled" });
+}
+
+for (const [caminho, cargo] of [
+  ["/", "Desenvolvedor back-end Java e full stack"],
+  ["/en", "Java back-end and full stack developer"],
+  ["/es", "Desarrollador back-end Java y full stack"],
+]) {
+  test(`a página ${caminho} abre inteira, sem erro e acessível`, async ({ page }) => {
+    const erros = errosDaPagina(page);
+    await page.goto(caminho);
+    await expect(page.locator(".cargo")).toHaveText(cargo);
+    await rolarTudo(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`)).toEqual([]);
+    expect(erros).toEqual([]);
+    await page.screenshot({ path: test.info().outputPath("pagina.png"), fullPage: true });
+  });
+}
+
+test("cabe em telas de 320 px sem rolar para o lado", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const caminho of ["/", "/en", "/es"]) {
+    await page.goto(caminho);
+    await rolarTudo(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), caminho).toBeLessThanOrEqual(0);
+  }
 });
 
-test("a simulação executa e responde às entradas", async ({ page }) => {
-  await page.goto("/lab?arquivo=%2Fprojetos%2Fpermaneia.ts&run=1");
-  const panel = page.getByRole("complementary", { name: "Painel de execução" });
-  await expect(panel).toBeVisible();
-  await panel.getByRole("button", { name: "Trajetória saudável" }).click();
-  await expect(panel.getByText(/· risco baixo$/)).toBeVisible();
-  await panel.getByRole("button", { name: "Abandono em curso" }).click();
-  await expect(panel.getByText(/· risco crítico$/)).toBeVisible();
-  await page.getByRole("button", { name: "Fechar painel run" }).click();
-  await expect(panel).toHaveCount(0);
+test("a página continua legível sem JavaScript", async ({ browser, baseURL }) => {
+  const contexto = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await contexto.newPage();
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "AuthCore" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Escrever para mim" })).toHaveAttribute("href", "mailto:junioad555@gmail.com");
+  await contexto.close();
 });
 
-test("as rotas antigas não expõem estudos retirados", async ({ page }) => {
-  await page.goto("/resultados/anteparo");
-  await expect(page.getByRole("heading", { name: "Projetos e pesquisa" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Ver projetos/ })).toHaveAttribute("href", "/#trabalho");
-  await expect(page.getByText(/IFRS|LGD/)).toHaveCount(0);
+test("as demonstrações respondem", async ({ page }) => {
+  await page.goto("/");
+
+  await page.getByRole("button", { name: "Sem sinal" }).click();
+  await expect(page.locator("#qs")).toHaveText("3");
+  await expect(page.locator("#qa")).toHaveText("0");
+
+  await expect(page.locator("#bpm")).toHaveText("72");
+  await page.getByLabel("Luz no rosto").fill("10");
+  await expect(page.locator("#bpm")).toHaveText("--");
+
+  await page.getByRole("button", { name: "Pedir na v1" }).click();
+  await expect(page.locator("#resp strong")).toHaveText("200");
+  await page.getByRole("button", { name: "Pedir na v2" }).click();
+  await expect(page.locator("#resp strong")).toHaveText("404");
+
+  await page.getByRole("button", { name: "Pedir café" }).click();
+  await expect(page.locator("#trilhos")).toContainText("Pedido confirmado");
+
+  await page.getByRole("checkbox", { name: /KEV/ }).check();
+  await expect(page.locator("#nivel")).toContainText("Corrigir em 7 dias");
 });
 
-test("a árvore da IDE mostra segurança e destaques e permite expandir os demais", async ({ page, isMobile }) => {
-  await page.goto("/lab?arquivo=%2Fprojetos%2Fbrecha.java");
+test("o Kaida só é baixado ao apertar Jogar, e anda com o teclado", async ({ page }) => {
+  const erros = errosDaPagina(page);
+  const pedidos: string[] = [];
+  page.on("request", (r) => pedidos.push(r.url()));
+  await page.goto("/");
+  await rolarTudo(page);
+  expect(pedidos.filter((u) => u.includes("kaida-folha"))).toEqual([]);
+
+  await page.getByRole("button", { name: "Jogar" }).click();
+  const jogo = page.locator("#jogo");
+  await expect(jogo.locator("[data-placar]")).toHaveText(/Vida 5\/5\s+Moedas 0\/54/);
+  await expect(jogo.locator("canvas")).toBeFocused();
+  await page.keyboard.down("ArrowRight");
+  await expect(jogo.locator("[data-aviso]")).toHaveText(/Você lembrou do impulso/, { timeout: 8000 });
+  await page.keyboard.up("ArrowRight");
+  await page.keyboard.press("Escape");
+  await expect(jogo.locator("canvas")).not.toBeFocused();
+  expect(erros).toEqual([]);
+});
+
+test("página e IDE levam uma à outra", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('a[href*="brecha.java"]').click();
+  await expect(page).toHaveURL(/\/lab\?arquivo=/);
   await expect(page.locator(".monaco-editor")).toBeVisible();
-  await expect(page.getByText("clique, enter ou esc para pular")).toBeHidden();
+  await expect(page.getByRole("status", { name: "Inicializando IDE" })).toBeHidden();
+  const detalhes = page.getByRole("button", { name: "Detalhes do projeto" });
+  if (await detalhes.isVisible()) await detalhes.click();
+  await page.getByRole("link", { name: "ver no portfólio" }).click();
+  await expect(page).toHaveURL(/\/#brecha$/);
+  await expect(page.locator("#brecha")).toBeInViewport();
+});
+
+test("a IDE mostra só os projetos principais", async ({ page, isMobile }) => {
+  const erros = errosDaPagina(page);
+  await page.goto("/lab?arquivo=%2Fprojetos%2Fcardiocam.py");
+  await expect(page.locator(".monaco-editor")).toBeVisible();
+  await expect(page.getByRole("status", { name: "Inicializando IDE" })).toBeHidden();
   if (isMobile) await page.getByRole("button", { name: "Arquivos", exact: true }).click();
-  const tree = page.getByRole("navigation", { name: "Estrutura de arquivos" });
-  await expect(tree.getByRole("button", { name: "brecha.java", exact: true })).toBeVisible();
-  await expect(tree.getByRole("button", { name: "crivo.go", exact: true })).toBeVisible();
-  await expect(tree.getByRole("button", { name: "permaneia.ts", exact: true })).toBeHidden();
-  await tree.getByText("Outros projetos (12)", { exact: true }).click();
-  await tree.getByRole("button", { name: "permaneia.ts", exact: true }).click();
-  await expect(page.getByText("PermaneIA", { exact: true })).toBeVisible();
-  if (isMobile) await expect(tree).toBeHidden();
+  const arvore = page.getByRole("navigation", { name: "Estrutura de arquivos" });
+  await expect(arvore.getByRole("button", { name: /\.(java|py|ts|go|cs)$/ })).toHaveCount(13);
+  await expect(arvore.getByText("bicudo")).toHaveCount(0);
+  expect(erros).toEqual([]);
+});
+
+test("o Kaida também roda dentro da IDE", async ({ page }) => {
+  await page.goto("/lab?arquivo=%2Fprojetos%2Fkaida.cs&run=1");
+  const painel = page.getByRole("complementary", { name: "Painel de execução" });
+  await expect(painel.locator("[data-placar]")).toHaveText(/Vida 5\/5/);
+  await page.getByRole("button", { name: "Fechar painel run" }).click();
+  await expect(painel).toHaveCount(0);
 });

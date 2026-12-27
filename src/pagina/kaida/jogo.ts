@@ -1,0 +1,121 @@
+import { Desenho } from "./desenho";
+import { Mundo, PASSO, type Comandos, type Evento } from "./mundo";
+
+export type Acao = "esquerda" | "direita" | "descer" | "pular" | "golpear" | "impulso";
+
+const TECLAS: Record<string, Acao> = {
+  ArrowLeft: "esquerda", KeyA: "esquerda", ArrowRight: "direita", KeyD: "direita",
+  ArrowDown: "descer", KeyS: "descer", ArrowUp: "pular", KeyW: "pular", Space: "pular",
+  KeyJ: "golpear", KeyX: "golpear", KeyK: "impulso", ShiftLeft: "impulso", ShiftRight: "impulso",
+};
+const PAUSA_DA_QUEDA_S = 1.2;
+
+export interface TextosDoJogo {
+  mensagens: Partial<Record<Evento, string>>;
+  vida: string;
+  moedas: string;
+}
+
+/** Liga o mundo ao teclado, aos botões de toque e à tela. Devolve a função que desliga tudo. */
+export function iniciarJogo(area: HTMLElement, arte: HTMLImageElement, textos: TextosDoJogo): () => void {
+  const tela = area.querySelector("canvas")!;
+  const placar = area.querySelector<HTMLElement>("[data-placar]")!;
+  const aviso = area.querySelector<HTMLElement>("[data-aviso]")!;
+  const desenho = new Desenho(tela, arte);
+  const apertadas = new Set<Acao>();
+  const fim = new AbortController();
+  const { signal } = fim;
+  let mundo = new Mundo();
+  let anterior = 0;
+  let sobra = 0;
+  let visivel = true;
+  let pedido = 0;
+
+  const comandos = (): Comandos => ({
+    x: (Number(apertadas.has("direita")) - Number(apertadas.has("esquerda"))) as Comandos["x"],
+    pular: apertadas.has("pular"),
+    descer: apertadas.has("descer"),
+    golpear: apertadas.has("golpear"),
+    impulso: apertadas.has("impulso"),
+  });
+
+  const mostrar = () => {
+    const texto = `${textos.vida} ${mundo.kaida.vida}/${mundo.kaida.vidaMaxima}   ${textos.moedas} ${mundo.moedas}/${mundo.totalDeMoedas}`;
+    if (placar.textContent !== texto) placar.textContent = texto;
+  };
+
+  const quadro = (agora: number) => {
+    pedido = 0;
+    const dt = Math.min(0.1, (agora - anterior) / 1000);
+    anterior = agora;
+    sobra += dt;
+    while (sobra >= PASSO) {
+      sobra -= PASSO;
+      for (const evento of mundo.passo(comandos())) {
+        const mensagem = textos.mensagens[evento];
+        if (mensagem) aviso.textContent = mensagem;
+      }
+      if (mundo.kaida.estado === "morta" && mundo.kaida.tempo > PAUSA_DA_QUEDA_S) mundo.recomecar();
+    }
+    desenho.quadro(mundo, dt);
+    mostrar();
+    rodar();
+  };
+  const rodar = () => {
+    if (pedido || !visivel || document.hidden || signal.aborted) return;
+    pedido = requestAnimationFrame(quadro);
+  };
+  const retomar = () => {
+    anterior = performance.now();
+    rodar();
+  };
+
+  area.addEventListener("keydown", (evento) => {
+    if (evento.code === "Escape") {
+      apertadas.clear();
+      (document.activeElement as HTMLElement | null)?.blur();
+      return;
+    }
+    const acao = TECLAS[evento.code];
+    if (!acao || evento.target !== tela) return;
+    evento.preventDefault();
+    if (mundo.terminou && acao === "golpear" && !evento.repeat) mundo = new Mundo();
+    apertadas.add(acao);
+  }, { signal });
+  area.addEventListener("keyup", (evento) => {
+    const acao = TECLAS[evento.code];
+    if (acao) apertadas.delete(acao);
+  }, { signal });
+  tela.addEventListener("blur", () => apertadas.clear(), { signal });
+  for (const botao of area.querySelectorAll<HTMLElement>("[data-acao]")) {
+    const acao = botao.dataset.acao as Acao;
+    const soltar = () => apertadas.delete(acao);
+    botao.addEventListener("pointerdown", (evento) => {
+      evento.preventDefault();
+      if (mundo.terminou && acao === "golpear") mundo = new Mundo();
+      apertadas.add(acao);
+    }, { signal });
+    for (const evento of ["pointerup", "pointercancel", "pointerleave"]) botao.addEventListener(evento, soltar, { signal });
+    botao.addEventListener("contextmenu", (evento) => evento.preventDefault(), { signal });
+  }
+
+  const tamanho = new ResizeObserver(() => desenho.ajustar());
+  tamanho.observe(tela);
+  const vista = new IntersectionObserver(([entrada]) => {
+    visivel = entrada.isIntersecting;
+    if (!visivel) apertadas.clear();
+    retomar();
+  });
+  vista.observe(tela);
+  document.addEventListener("visibilitychange", retomar, { signal });
+  desenho.ajustar();
+  tela.focus({ preventScroll: true });
+  retomar();
+
+  return () => {
+    fim.abort();
+    tamanho.disconnect();
+    vista.disconnect();
+    cancelAnimationFrame(pedido);
+  };
+}

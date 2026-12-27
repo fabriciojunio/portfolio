@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { m } from "motion/react";
-import { PROJECTS } from "../site/data";
+import { PROJETOS } from "../dados/projetos";
 
 const STEPS = [
   { delay: 0,    text: "fabricio-shell v1.0  copyright (c) 2026 Fabrício Júnio",        tone: "dim" },
   { delay: 220,  text: "▸ verificando ambiente...",                                       tone: "muted" },
   { delay: 360,  text: "  interface React · TypeScript · Monaco",                   tone: "good" },
   { delay: 520,  text: "▸ inicializando workspace fabricio-junio/portfolio",              tone: "muted" },
-  { delay: 700,  text: `  ${PROJECTS.length} projetos selecionados`,                               tone: "dim" },
+  { delay: 700,  text: `  ${PROJETOS.length} projetos selecionados`,                               tone: "dim" },
   { delay: 860,  text: "  terminal virtual · digite ajuda",                             tone: "dim" },
   { delay: 1020, text: "  montando virtual file system",                                  tone: "dim" },
   { delay: 1180, text: "▸ subindo Monaco Editor",                                         tone: "muted" },

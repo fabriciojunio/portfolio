@@ -54,11 +54,11 @@ export default function HelpFab() {
             <Btn
               onClick={() => {
                 setOpen(false);
-                ide.open("/projetos/permaneia.ts");
+                ide.open("/projetos/kaida.cs");
                 setTimeout(() => ide.setRunPanel(true), 150);
               }}
             >
-              simular lógica fuzzy
+              jogar Kaida
             </Btn>
             <Btn
               onClick={() => {

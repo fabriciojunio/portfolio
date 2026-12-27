@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { PROJETOS } from "../dados/projetos";
 import { ALL_FILES, TREE, filesByPath } from "./index";
 
 describe("virtual file system", () => {
@@ -14,22 +15,12 @@ describe("virtual file system", () => {
     expect(names).toContain("contato.ts");
   });
 
-  it("os destaques de desenvolvimento têm arquivo aqui", () => {
-    const caminhos = ALL_FILES.map((f) => f.path);
-    expect(caminhos).toContain("/projetos/almanaque.php");
-    expect(caminhos).toContain("/projetos/vitrine-bauru.java");
-    expect(caminhos).toContain("/projetos/feira.java");
-  });
-
-  it("todo file que tem 'meta' aponta para projeto e stack (github só se público)", () => {
-    for (const f of ALL_FILES) {
-      if (!f.meta) continue;
-      expect(f.meta.project, `meta.project em ${f.path}`).toBeTruthy();
-      // Repositórios privados não têm link público: github fica ausente.
-      if (f.meta.github) {
-        expect(f.meta.github, `meta.github em ${f.path}`).toMatch(/^https:\/\/github.com\//);
-      }
-      expect(f.meta.stack && f.meta.stack.length).toBeGreaterThan(0);
+  it("todo projeto tem um trecho de código e um link para a origem", () => {
+    const projetos = ALL_FILES.filter((f) => f.meta);
+    expect(projetos).toHaveLength(PROJETOS.length);
+    for (const f of projetos) {
+      expect(f.content?.length, f.path).toBeGreaterThan(100);
+      expect(f.meta!.source, f.path).toMatch(/^https:\/\/github\.com\/fabriciojunio\/[\w-]+\/blob\/.+\.\w+$/);
     }
   });
 

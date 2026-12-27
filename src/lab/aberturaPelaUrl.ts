@@ -8,7 +8,7 @@ export interface Abertura {
 /**
  * Lê o que a URL da IDE está pedindo para abrir.
  *
- * O formato é `/lab?arquivo=/projetos/contaflux.py&run=1`, gerado pelo botão
+ * O formato é `/lab?arquivo=/projetos/kaida.cs&run=1`, gerado pelo botão
  * "Rodar a demo interativa" da vitrine. Devolve null quando não há pedido ou
  * quando o caminho não existe: URL inventada não deve abrir aba nenhuma, e
  * `run=1` num arquivo sem demo não deve abrir um painel vazio.

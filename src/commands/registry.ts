@@ -1,6 +1,6 @@
 import { ALL_FILES, filesByPath, TREE } from "../vfs";
 import type { TreeNode } from "../types";
-import { SOBRE, STACK_GROUPS } from "../site/data";
+import { SOBRE, STACK } from "../dados/sobre";
 
 export interface CommandContext {
   open: (path: string) => void;
@@ -63,8 +63,8 @@ export function runCommand(raw: string, ctx: CommandContext): CommandResult {
       return {
         lines: [
           `${SOBRE.nome}, ${SOBRE.cidade}`,
-          `${SOBRE.cargo}: threat modeling, revisão de código, SAST, DAST, SCA e pentest`,
-          "Analista de Sistemas na DIGIHUB · Ciência da Computação na UNISAGRADO",
+          SOBRE.cargo,
+          "Desenvolvedor BPMS na DIGIHUB · Ciência da Computação na UNISAGRADO",
           "  github:   github.com/fabriciojunio",
           "  linkedin: linkedin.com/in/fabricio-junio-dias",
           "  e-mail:   junioad555@gmail.com",
@@ -112,7 +112,7 @@ export function runCommand(raw: string, ctx: CommandContext): CommandResult {
         return {
           lines: [
             "run: o arquivo atual não tem demo interativa.",
-            "    tente: open projetos/permaneia.ts && run",
+            "    tente: open projetos/kaida.cs e depois run",
           ],
         };
       }
@@ -133,7 +133,7 @@ export function runCommand(raw: string, ctx: CommandContext): CommandResult {
 
     case "stack":
       return {
-        lines: STACK_GROUPS.map(g => `  ${g.label}: ${g.items.join(", ")}`),
+        lines: STACK.map((s) => `  ${s.grupo}: ${s.itens.join(", ")}`),
       };
 
     case "contato":
@@ -230,9 +230,9 @@ export const SUGGESTIONS = [
   "ls projetos",
   "cat sobre.md",
   "cat perfil.json",
-  "open projetos/permaneia.ts",
-  "open projetos/almanaque.php",
-  "open projetos/jis.ts",
+  "open projetos/kaida.cs",
+  "open projetos/cardiocam.py",
+  "open projetos/vitrine-bauru.java",
   "tree",
   "whoami",
   "projetos",

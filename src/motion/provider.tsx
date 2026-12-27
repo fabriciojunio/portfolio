@@ -1,6 +1,7 @@
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import type { ReactNode } from "react";
-import { BASE_TRANSITION } from ".";
+
+const BASE_TRANSITION = { duration: 0.3, ease: [0.22, 0.61, 0.36, 1] } as const;
 
 /**
  * Provider único de animação. Carrega apenas o bundle `domAnimation`

@@ -1,5 +1,6 @@
+import { PROJETOS } from "../dados/projetos";
+import { SOBRE } from "../dados/sobre";
 import type { VFile } from "../types";
-import { SOBRE, PROJETOS_DESTAQUE, PROJETOS_SEGURANCA } from "../site/data";
 
 export const contactTs: VFile = {
   path: "/contato.ts",
@@ -13,18 +14,15 @@ export const readmeFile: VFile = {
   name: "README.md",
   language: "markdown",
   content: [
-    `# Portfólio de ${SOBRE.nome}`,
+    `# ${SOBRE.nome}`,
     `${SOBRE.cargo}. ${SOBRE.bio}`,
-    "## Navegação na IDE",
-    "- Abra um arquivo na árvore lateral ou pela paleta (Ctrl/Cmd+K).\n- Ctrl/Cmd+P pesquisa arquivos; Ctrl/Cmd+` alterna o terminal.\n- O terminal aceita ls, cat, open, projetos, stack, whoami e ajuda.\n- Run aparece apenas nos exemplos com uma simulação interativa.",
-    "Os arquivos dos projetos de segurança são trechos reais dos repositórios, com link para a linha de origem. A IDE não executa Java, Go, PHP ou Python: as simulações em JavaScript ilustram algoritmos com dados de exemplo.",
+    "## Como usar",
+    "- Abra um arquivo na árvore lateral ou pela paleta (Ctrl/Cmd+K).\n- Ctrl/Cmd+P pesquisa arquivos; Ctrl/Cmd+` alterna o terminal.\n- O terminal aceita ls, cat, open, projetos, stack, whoami e ajuda.\n- O botão Run aparece no Kaida, que dá para jogar, e no CardioCam, que compara dois métodos com sinais simulados.",
+    "Cada arquivo de projeto é um trecho real do repositório, com link para a origem.",
     "## Experimente",
-    "```bash\nopen projetos/brecha.java\nopen projetos/crivo.go\nprojetos\nwhoami\n```",
-    "## Segurança de aplicações",
-    PROJETOS_SEGURANCA.map(p => p.name).join(", ") + ".",
-    "## Destaques",
-    PROJETOS_DESTAQUE.map(p => p.name).join(", ") + ".",
-    "Projetos de IA aplicada, trabalhos acadêmicos e projetos complementares estão nas seções seguintes do portfólio.",
+    "```bash\nopen projetos/kaida.cs\nrun\nprojetos\nwhoami\n```",
+    "## Projetos",
+    PROJETOS.map((p) => `- ${p.nome}: projetos/${p.arquivo}`).join("\n"),
     "[Voltar ao portfólio](/)\n[Código do portfólio](https://github.com/fabriciojunio/portfolio)",
   ].join("\n\n") + "\n",
 };

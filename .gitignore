@@ -21,3 +21,8 @@ playwright-report/
 test-results/
 
 .vercel
+
+# geradas por scripts/gerar-paginas.mjs
+/index.html
+/en/
+/es/

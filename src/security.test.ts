@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "fs";
 import { resolve, join } from "path";
+import { paginas } from "../scripts/gerar-paginas.mjs";
 
 describe("security", () => {
   describe("vercel.json security headers", () => {
@@ -160,7 +161,7 @@ describe("security", () => {
     });
 
     it("revalidates the HTML, so a new CSP takes effect on the next visit", () => {
-      const v = regra("/").headers[0].value;
+      const v = regra("/(en|es|lab)?").headers[0].value;
       expect(v).toContain("must-revalidate");
       expect(v).toContain("max-age=0");
     });
@@ -200,7 +201,7 @@ describe("security", () => {
   });
 
   describe("no dangerous sinks in the source", () => {
-    const raizes = ["src/site", "src/ide", "src/demos", "src/vfs", "src/lab", "src/commands"];
+    const raizes = ["src/pagina", "src/pagina/kaida", "src/ide", "src/demos", "src/vfs", "src/lab", "src/commands", "src/dados"];
     const proibidos: Array<[string, RegExp]> = [
       ["dangerouslySetInnerHTML", /dangerouslySetInnerHTML/],
       ["innerHTML =", /\.innerHTML\s*=/],
@@ -242,24 +243,45 @@ describe("security", () => {
     });
   });
 
-  describe("index.html security", () => {
-    const html = readFileSync(resolve(__dirname, "../index.html"), "utf-8");
+  describe("HTML das páginas", () => {
+    const todas = { ...paginas(), ide: readFileSync(resolve(__dirname, "../lab.html"), "utf-8") };
 
-    it("should have lang attribute set to pt-BR", () => {
-      expect(html).toContain('lang="pt-BR"');
+    for (const [nome, html] of Object.entries(todas)) {
+      it(`${nome} declara idioma, codificação e viewport`, () => {
+        expect(html).toMatch(/<html lang="(pt-BR|en|es)">/);
+        expect(html).toMatch(/charset="utf-8"/i);
+        expect(html).toContain('name="viewport"');
+      });
+
+      const documento = new DOMParser().parseFromString(html, "text/html");
+
+      it(`${nome} não tem script nem evento inline, que a CSP bloquearia`, () => {
+        for (const script of documento.scripts) {
+          const externo = script.getAttribute("src")?.startsWith("/");
+          expect(externo || script.type === "application/ld+json", script.outerHTML).toBe(true);
+        }
+        for (const elemento of documento.querySelectorAll("*")) {
+          expect([...elemento.attributes].filter((a) => a.name.startsWith("on")), elemento.outerHTML).toEqual([]);
+        }
+      });
+
+      it(`${nome} não carrega nada de outro domínio`, () => {
+        for (const e of documento.querySelectorAll("[src], link[rel=stylesheet], link[rel=preload]")) {
+          expect(e.getAttribute("src") ?? e.getAttribute("href")).toMatch(/^\/(?!\/)/);
+        }
+      });
+    }
+  });
+
+  describe("rotas", () => {
+    const vercel = JSON.parse(readFileSync(resolve(__dirname, "../vercel.json"), "utf-8"));
+
+    it("os endereços antigos de resultados levam aos projetos", () => {
+      expect(vercel.redirects).toEqual([{ source: "/resultados/:projeto*", destination: "/#projetos", permanent: true }]);
     });
 
-    it("should have charset UTF-8", () => {
-      expect(html).toContain('charset="UTF-8"');
-    });
-
-    it("should have viewport meta tag", () => {
-      expect(html).toContain("viewport");
-    });
-
-    it("should set theme color matching the dark UI", () => {
-      expect(html).toContain('name="theme-color"');
-      expect(html).toContain("#0a0a0a");
+    it("endereço desconhecido dá 404, e não a página inicial", () => {
+      expect(vercel.rewrites).toBeUndefined();
     });
   });
 

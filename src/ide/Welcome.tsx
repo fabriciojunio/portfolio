@@ -29,7 +29,7 @@ export default function Welcome() {
 
   const openDemo = () => {
     close();
-    ide.open("/projetos/permaneia.ts");
+    ide.open("/projetos/kaida.cs");
     setTimeout(() => ide.setRunPanel(true), 200);
   };
 
@@ -81,7 +81,7 @@ export default function Welcome() {
             onClick={openDemo}
             className="flex-1 text-[12.5px] px-4 py-2.5 rounded-xs bg-[#ffffff] text-[#0c0c0c] font-medium hover:brightness-110"
           >
-            ▸ simular a lógica fuzzy da PermaneIA
+            ▸ jogar o Kaida
           </button>
           <button
             type="button"
