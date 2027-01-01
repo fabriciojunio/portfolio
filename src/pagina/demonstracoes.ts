@@ -1,6 +1,6 @@
 import { cor, criar, porId, semMovimento, sorteio } from "./comum";
 import type { Frases } from "./frases";
-import { FilaDeVisitas, lerPulso, priorizar } from "./regras";
+import { FilaDeVisitas, lerPulso, priorizar, recusar } from "./regras";
 
 const ENVIO_MS = 320;
 const EVENTO_DA_SAGA_MS = 620;
@@ -119,6 +119,29 @@ export function desenharResultados(f: Frases): void {
     linha.append(criar("span", f.modelos[i]), criar("span", valor.toFixed(3).replace(".", f.decimal)), barra);
     return linha;
   }));
+}
+
+export function ligarCorte(f: Frases): void {
+  const corte = porId<HTMLInputElement>("corte");
+  const tipos = ["meu", "perda", ""];
+  const linhas = f.efeitoDoCorte.map((nome, i) => {
+    const linha = criar("div", "", tipos[i]);
+    const [valor, barra] = [criar("span"), criar("i")];
+    linha.append(criar("span", nome), valor, barra);
+    return { linha, valor, barra };
+  });
+  porId("efeito").append(...linhas.map((l) => l.linha));
+  const decidir = () => {
+    const r = recusar(Number(corte.value));
+    porId("recusados").textContent = String(Math.round(r.recusados * 100));
+    [r.calotesEvitados, r.bonsRecusados, r.caloteQueSobra].forEach((parte, i) => {
+      linhas[i].valor.textContent = `${(parte * 100).toFixed(1).replace(".", f.decimal)}%`;
+      linhas[i].barra.style.setProperty("--w", `${parte * 100}%`);
+    });
+    corte.setAttribute("aria-valuetext", `${porId("recusados").textContent}%`);
+  };
+  corte.addEventListener("input", decidir);
+  decidir();
 }
 
 export function ligarPulso(f: Frases): void {

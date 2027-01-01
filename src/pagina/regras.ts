@@ -51,3 +51,21 @@ export function lerPulso(luz: number): { confiavel: boolean; pulso: number; ruid
   const l = luz / 100;
   return { confiavel: luz >= LUZ_MINIMA, pulso: 0.15 + 0.85 * l, ruido: 0.05 + 0.75 * (1 - l) ** 2 };
 }
+
+/** Dez faixas de risco do teste do Anteparo, da mais segura à mais arriscada: clientes e quantos não pagaram. */
+const FAIXAS_DE_RISCO: readonly (readonly [number, number])[] = [
+  [682, 40], [721, 52], [819, 65], [757, 89], [730, 102], [783, 124], [749, 144], [748, 191], [743, 312], [760, 539],
+];
+
+/** O que acontece quando as faixas mais arriscadas são recusadas. Devolve frações de 0 a 1. */
+export function recusar(faixas: number): { recusados: number; calotesEvitados: number; bonsRecusados: number; caloteQueSobra: number } {
+  const somar = (lista: typeof FAIXAS_DE_RISCO) => lista.reduce(([c, n], [clientes, calotes]) => [c + clientes, n + calotes], [0, 0]);
+  const [clientes, calotes] = somar(FAIXAS_DE_RISCO);
+  const [fora, calotesFora] = somar(FAIXAS_DE_RISCO.slice(FAIXAS_DE_RISCO.length - faixas));
+  return {
+    recusados: fora / clientes,
+    calotesEvitados: calotesFora / calotes,
+    bonsRecusados: (fora - calotesFora) / (clientes - calotes),
+    caloteQueSobra: (calotes - calotesFora) / (clientes - fora),
+  };
+}

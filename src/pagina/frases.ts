@@ -12,6 +12,7 @@ export interface Frases {
   prazo: (dias: number, motivo: string) => string;
   motivos: { kev: string; critica: string; provavel: (epss: number) => string; alta: string; acima: (epss: number) => string; media: string; baixa: string };
   modelos: [string, string, string, string, string];
+  efeitoDoCorte: [string, string, string];
   pulsoFirme: string;
   pulsoFraco: string;
   copiado: string;
@@ -41,6 +42,7 @@ const pt: Frases = {
     acima: (epss) => `EPSS ${epss}%, acima da média`, media: "severidade média", baixa: "severidade baixa ou não informada",
   },
   modelos: ["Modelo completo", "Jaccard menos a correção", "Modelo sem ver a correção", "Jaccard", "Clone exato"],
+  efeitoDoCorte: ["Calotes evitados", "Bons pagadores recusados", "Calote entre os aprovados"],
   pulsoFirme: "Sinal firme.",
   pulsoFraco: "Pouca luz. Prefiro não mostrar número.",
   copiado: "E-mail copiado",
@@ -81,6 +83,7 @@ const en: Frases = {
     acima: (epss) => `EPSS ${epss}%, above average`, media: "medium severity", baixa: "low severity or none given",
   },
   modelos: ["Full model", "Jaccard minus the fix", "Model without seeing the fix", "Jaccard", "Exact clone"],
+  efeitoDoCorte: ["Defaults avoided", "Good payers turned down", "Defaults among those approved"],
   pulsoFirme: "Steady signal.",
   pulsoFraco: "Too dark. I would rather not show a number.",
   copiado: "E-mail copied",
@@ -121,6 +124,7 @@ const es: Frases = {
     acima: (epss) => `EPSS ${epss}%, por encima de la media`, media: "severidad media", baixa: "severidad baja o no informada",
   },
   modelos: ["Modelo completo", "Jaccard menos la corrección", "Modelo sin ver la corrección", "Jaccard", "Clon exacto"],
+  efeitoDoCorte: ["Impagos evitados", "Buenos pagadores rechazados", "Impagos entre los aprobados"],
   pulsoFirme: "Señal firme.",
   pulsoFraco: "Poca luz. Prefiero no mostrar un número.",
   copiado: "Correo copiado",

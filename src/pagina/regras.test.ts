@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { frasesDoIdioma } from "./frases";
-import { FilaDeVisitas, lerPulso, priorizar } from "./regras";
+import { FilaDeVisitas, lerPulso, priorizar, recusar } from "./regras";
 
 const { motivos } = frasesDoIdioma("pt-BR");
 const nivel = (severidade: number, epss = 0, explorada = false) => priorizar(severidade, epss, explorada, motivos).nivel;
@@ -48,6 +48,25 @@ describe("leitura do pulso simulado", () => {
     for (let luz = 0; luz < 100; luz++) {
       expect(lerPulso(luz).pulso).toBeLessThan(lerPulso(luz + 1).pulso);
       expect(lerPulso(luz).ruido).toBeGreaterThan(lerPulso(luz + 1).ruido);
+    }
+  });
+});
+
+describe("corte de crédito do Anteparo", () => {
+  const porcento = (valor: number) => Number((valor * 100).toFixed(1));
+  it("sem recusar ninguém, sobra o calote da base inteira", () => {
+    expect(recusar(0)).toMatchObject({ recusados: 0, calotesEvitados: 0, bonsRecusados: 0 });
+    expect(porcento(recusar(0).caloteQueSobra)).toBe(22.1);
+  });
+  it("as duas piores faixas têm metade dos calotes, e isso custa bons pagadores", () => {
+    const r = recusar(2);
+    expect([r.recusados, r.calotesEvitados, r.bonsRecusados, r.caloteQueSobra].map(porcento)).toEqual([20.1, 51.3, 11.2, 13.5]);
+  });
+  it("cada faixa a mais evita calote e recusa mais gente boa", () => {
+    for (let i = 1; i < 10; i++) {
+      expect(recusar(i).calotesEvitados).toBeGreaterThan(recusar(i - 1).calotesEvitados);
+      expect(recusar(i).bonsRecusados).toBeGreaterThan(recusar(i - 1).bonsRecusados);
+      expect(recusar(i).caloteQueSobra).toBeLessThan(recusar(i - 1).caloteQueSobra);
     }
   });
 });
