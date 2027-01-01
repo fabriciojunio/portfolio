@@ -33,7 +33,7 @@
 <body>
 <a class="pular" href="#projetos">{{pularParaProjetos}}</a>
 <header class="topo"><a class="marca" href="#inicio" aria-label="{{marcaRotulo}}"><b>FJ</b><span>{{marcaLinha1}}<br>{{marcaLinha2}}</span></a>
-<nav aria-label="{{navRotulo}}"><a href="#trajetoria">{{navTrajetoria}}</a><a href="#projetos">{{navProjetos}}</a><a href="#pesquisa">{{navPesquisa}}</a><a href="#mais">{{navMais}}</a><a href="/lab">{{navIde}}</a>
+<nav aria-label="{{navRotulo}}"><a href="#trajetoria">{{navTrajetoria}}</a><a href="#projetos">{{navProjetos}}</a><a href="#dados">{{navDados}}</a><a href="#pesquisa">{{navPesquisa}}</a><a href="#mais">{{navMais}}</a><a href="/lab">{{navIde}}</a>
 <span class="idiomas"><a href="/" hreflang="pt-BR" lang="pt-BR" aria-label="Português"{{atualPt}}>PT</a><a href="/en" hreflang="en" lang="en" aria-label="English"{{atualEn}}>EN</a><a href="/es" hreflang="es" lang="es" aria-label="Español"{{atualEs}}>ES</a></span>
 <a class="btn" href="#contato">{{conversar}}</a></nav></header>
 <main>
@@ -46,7 +46,7 @@
 <p class="cargo">{{cargo}}</p>
 <p>{{apresentacao}}</p>
 <div class="passos"><a class="btn" href="#projetos">{{verProjetos}}</a><a class="btn contorno" href="/lab">{{abrirIde}}</a></div></div>
-<ul class="fatos"><li><b>80%</b>{{fatoTrabalho}}</li><li><b id="total-de-projetos">15</b>{{fatoProjetos}}</li><li><b>{{media}}</b>{{fatoMedia}}</li></ul></div>
+<ul class="fatos"><li><b>80%</b>{{fatoTrabalho}}</li><li><b id="total-de-projetos">19</b>{{fatoProjetos}}</li><li><b>{{media}}</b>{{fatoMedia}}</li></ul></div>
 </section>
 
 <section class="faixa" id="trajetoria"><div class="miolo">
@@ -144,6 +144,22 @@
 <div class="links sem-margem"><a href="https://github.com/fabriciojunio/crivo">{{codigo}}</a><a href="/lab?arquivo=%2Fprojetos%2Fcrivo.go">{{naIde}}</a></div>
 </div></section>
 
+<section class="faixa" id="dados"><div class="miolo caso">
+<div class="regua sem-margem"><h2>{{dadosTitulo}}</h2><p>{{dadosResumo}}</p></div>
+<div class="caso" data-projeto><h3 class="enorme" id="anteparo">Anteparo</h3>
+<div class="par inv"><div class="txt"><p class="lede">{{anteparoLede}}</p>
+<p>{{anteparoTexto1}}</p>
+<p class="tec">Python, SQL, dbt, DuckDB, PySpark, Airflow</p>
+<div class="links"><a href="https://fabriciojunio.github.io/anteparo/">{{anteparoAbrir}}</a><a href="https://github.com/fabriciojunio/anteparo">{{codigo}}</a></div></div>
+<div class="fatias" data-img="/img/anteparo.webp" data-r="1264/800" role="img" aria-label="{{anteparoImagem}}"></div></div>
+<div class="mesa"><div class="txt"><p>{{anteparoTexto2}}</p>
+<label for="corte"><b>{{corteRotulo}} <span id="recusados">20</span>%</b></label><input type="range" id="corte" min="0" max="9" value="2">
+<p class="nota">{{corteNota}}</p></div>
+<div class="barras corte" id="efeito" aria-live="polite"></div></div></div>
+<div class="duo"><div data-projeto><h3 class="grande" id="verbete">Verbete</h3><p>{{verbeteTexto1}}</p><p>{{verbeteTexto2}}</p><div class="links"><a href="https://fabriciojunio.github.io/verbete/">{{verbeteAbrir}}</a><a href="https://github.com/fabriciojunio/verbete">{{codigo}}</a></div></div>
+<div data-projeto><h3 class="grande" id="cautela">Cautela</h3><p>{{cautelaTexto1}}</p><p>{{cautelaTexto2}}</p><div class="links"><a href="https://fabriciojunio.github.io/cautela/">{{cautelaAbrir}}</a><a href="https://github.com/fabriciojunio/cautela">{{codigo}}</a></div></div></div>
+</div></section>
+
 <section class="faixa kaida" id="kaida"><div class="miolo caso" data-projeto>
 <h3 class="enorme">Kaida</h3>
 <div class="par inv"><div class="txt"><p class="lede">{{kaidaLede}}</p>
@@ -181,13 +197,14 @@
 <div id="lista">
 <details name="mais" data-projeto><summary><span>Tentos</span><i aria-hidden="true"></i></summary><div class="dentro"><p>{{tentosTexto}}</p><div class="links"><a href="https://tentos.vercel.app">{{abrir}}</a></div></div></details>
 <details name="mais" data-projeto><summary><span>Atlas do GTA</span><i aria-hidden="true"></i></summary><div class="dentro"><p>{{atlasTexto}}</p><div class="links"><a href="https://atlasdogta.vercel.app">{{abrir}}</a></div></div></details>
+<details name="mais" data-projeto id="guarda-banco"><summary><span>guarda-banco</span><i aria-hidden="true"></i></summary><div class="dentro"><p>{{guardaBancoTexto}}</p><div class="links"><a href="https://github.com/fabriciojunio/guarda-banco">{{codigo}}</a></div></div></details>
 <details name="mais" data-projeto id="guarita"><summary><span>guarita</span><i aria-hidden="true"></i></summary><div class="dentro"><p>{{guaritaTexto}}</p><div class="links"><a href="https://github.com/fabriciojunio/guarita">{{codigo}}</a><a href="/lab?arquivo=%2Fprojetos%2Fguarita.py">{{naIde}}</a></div></div></details>
 <details name="mais" data-projeto id="alicerce"><summary><span>alicerce</span><i aria-hidden="true"></i></summary><div class="dentro"><p>{{alicerceTexto}}</p><div class="links"><a href="https://github.com/fabriciojunio/alicerce">{{codigo}}</a><a href="/lab?arquivo=%2Fprojetos%2Falicerce.java">{{naIde}}</a></div></div></details>
 </div></div></section>
 
 <section class="triplo" id="metodo">
 <div><h2>{{formacaoTitulo}}</h2><h3>{{cursoTitulo}}</h3><p>{{cursoTexto}}</p><h3>CiberEducação</h3><p>{{ciberTexto}}</p>
-<h3>{{paraConstruir}}</h3><p>Java 21, Spring Boot, Kafka, PostgreSQL, Node.js, React, TypeScript, Python, Go</p><h3>{{paraTestar}}</h3><p>{{paraTestarLista}}</p><h3>{{paraSustentar}}</h3><p>Docker, Kubernetes, Terraform, AWS, GitHub Actions, GitLab CI, SonarQube</p></div>
+<h3>{{paraConstruir}}</h3><p>Java 21, Spring Boot, Kafka, PostgreSQL, Node.js, React, TypeScript, Python, Go</p><h3>{{paraAnalisar}}</h3><p>SQL, dbt, DuckDB, PySpark, Airflow, pandas, scikit-learn</p><h3>{{paraTestar}}</h3><p>{{paraTestarLista}}</p><h3>{{paraSustentar}}</h3><p>Docker, Kubernetes, Terraform, AWS, GitHub Actions, GitLab CI, SonarQube</p></div>
 <div><h2>{{metodoTitulo}}</h2><ol class="passo">
 <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><circle cx="24" cy="24" r="8"/><path d="m30 30 7 7"/></svg><div><h3>{{passo1}}</h3><p>{{passo1Texto}}</p></div></li>
 <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="m20 18-8 8 8 8M32 18l8 8-8 8M28.500 15l-5 22"/></svg><div><h3>{{passo2}}</h3><p>{{passo2Texto}}</p></div></li>

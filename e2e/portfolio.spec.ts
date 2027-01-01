@@ -96,6 +96,11 @@ test("as demonstrações respondem", async ({ page }) => {
 
   await page.getByRole("checkbox", { name: /KEV/ }).check();
   await expect(page.locator("#nivel")).toContainText("Corrigir em 7 dias");
+
+  await expect(page.locator("#efeito")).toContainText("51,3%");
+  await page.getByLabel("Recusar os clientes de maior risco").fill("0");
+  await expect(page.locator("#recusados")).toHaveText("0");
+  await expect(page.locator("#efeito")).toContainText("22,1%");
 });
 
 test("o Kaida abre na hora ao apertar Jogar, e anda com o teclado", async ({ page }) => {

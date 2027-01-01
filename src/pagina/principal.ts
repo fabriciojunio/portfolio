@@ -1,5 +1,5 @@
 import { cor, porId, semMovimento } from "./comum";
-import { desenharResultados, ligarBanco, ligarFilaDeVisitas, ligarPedidos, ligarPrioridade, ligarPulso } from "./demonstracoes";
+import { desenharResultados, ligarBanco, ligarCorte, ligarFilaDeVisitas, ligarPedidos, ligarPrioridade, ligarPulso } from "./demonstracoes";
 import { frasesDoIdioma } from "./frases";
 import { insistir, ligarNotebook, montarFatias } from "./imagens";
 import { iniciarJogo } from "./kaida/jogo";
@@ -136,6 +136,7 @@ ligarPedidos(f);
 ligarBanco(f);
 ligarPrioridade(f);
 desenharResultados(f);
+ligarCorte(f);
 ligarVale();
 ligarJogo();
 ligarEmail();
