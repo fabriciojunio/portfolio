@@ -187,7 +187,7 @@
   "verbeteTexto2": "São 21 modelos em SQL, 66 testes de dados e um modelo que lê a ementa e indica o tema. Ele fez 0,678 de micro-F1 em propostas de 2025. Procurar o nome do tema no texto fez 0,291.",
   "verbeteAbrir": "Abrir o painel",
   "cautelaTexto1": "Um agente que responde sobre crédito, fundos e processos só quando tem o número medido. Quando não tem, diz \"não sei\".",
-  "cautelaTexto2": "Nas perguntas que deixei fora do ajuste, a primeira versão reconheceu 3 das 26 que não podia responder. A atual reconheceu 22. Ela ainda não percebe quando o número está certo e a conclusão está trocada, e por isso mostra a fonte ao lado.",
+  "cautelaTexto2": "Nas perguntas que deixei fora do ajuste, a primeira versão reconheceu 3 das 26 que não podia responder. A atual reconheceu 22. Agora ela também confere a conclusão: em respostas escritas depois de congelar a regra, barrou 33 de 36 com o número certo e a conclusão trocada. Na dúvida, descarta o texto e mostra só o que foi medido.",
   "cautelaAbrir": "Ver os resultados",
   "guardaBancoTexto": "O WHERE que parecia pegar 3 linhas pode pegar 400 mil. O guarda-banco conta as linhas dentro do servidor e barra o comando acima do limite, em PostgreSQL, SQL Server e MySQL, venha de onde vier.",
   "paraAnalisar": "Para analisar"
