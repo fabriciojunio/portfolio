@@ -130,7 +130,7 @@
   "maisLede": "Vi un problema, fui tras él y construí algo.",
   "tentosTexto": "Registro de horas para equipos: la persona anota su día, el gestor aprueba y el informe sale listo. Está en línea, con acceso por invitación.",
   "atlasTexto": "Guía de fan, no oficial, para completar el 100% de GTA VI. Más de 2.900 ítems con mapa, rutas y progreso, en tres idiomas, gratis y sin registro.",
-  "guaritaTexto": "Un asistente de IA atacado y defendido. Encendí y apagué 14 controles contra 44 ataques. Pedir confirmación al usuario, por sí solo, no frenó ninguno. El modelo es un simulador que obedece todo, a propósito: el peor caso.",
+  "guaritaTexto": "Un asistente de IA atacado y defendido: 14 controles contra 44 ataques. Pedir confirmación al usuario, por sí solo, no frenó ninguno. En el acceso por HTTP, revisar solo la firma dejó entrar 10 de 19 tokens falsos; con todas las revisiones, no entró ninguno. El modelo es un simulador que obedece todo, a propósito: el peor caso.",
   "alicerceTexto": "El punto de partida en Spring Boot que ya nace con login, permisos, errores, logs y controles de seguridad resueltos.",
   "formacaoTitulo": "Formación y herramientas",
   "cursoTitulo": "Ciencias de la Computación",

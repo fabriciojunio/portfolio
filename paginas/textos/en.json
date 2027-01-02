@@ -130,7 +130,7 @@
   "maisLede": "I saw a problem, went after it and built something.",
   "tentosTexto": "Time tracking for teams: people log their day, the manager approves and the report comes out ready. It is live, by invitation.",
   "atlasTexto": "An unofficial fan guide to completing 100% of GTA VI. Over 2,900 items with map, routes and progress, in three languages, free and with no sign-up.",
-  "guaritaTexto": "An AI assistant attacked and defended. I turned 14 controls on and off against 44 attacks. Asking the user to confirm, on its own, stopped none. The model is a simulator that obeys everything, on purpose: the worst case.",
+  "guaritaTexto": "An AI assistant attacked and defended: 14 controls against 44 attacks. Asking the user to confirm, on its own, stopped none. Over HTTP, checking only the signature let in 10 of 19 forged tokens; with every check on, none got in. The model is a simulator that obeys everything, on purpose: the worst case.",
   "alicerceTexto": "A Spring Boot starting point that already comes with login, permissions, errors, logs and the security pipeline solved.",
   "formacaoTitulo": "Education and tools",
   "cursoTitulo": "Computer Science",
