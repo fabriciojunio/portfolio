@@ -139,9 +139,9 @@ export const PROJETOS: Projeto[] = [
     slug: "guarita",
     nome: "guarita",
     papel: "Desenvolvi o agente, o servidor MCP, os ataques e as defesas, e escrevi o relatório de red team.",
-    tecnologias: ["Python", "MCP", "RAG", "pytest", "mypy", "OWASP LLM Top 10"],
+    tecnologias: ["Python", "MCP", "OAuth", "RAG", "pytest", "OWASP LLM Top 10"],
     repositorio: "guarita",
-    nota: "São 14 controles contra 44 ataques, com um modelo que obedece a qualquer instrução: é o pior caso, de propósito.",
+    nota: "São 14 controles contra 44 ataques e 19 tokens falsos, com um modelo que obedece a qualquer instrução: é o pior caso, de propósito.",
     arquivo: "guarita.py",
     linguagem: "python",
     origem: "src/guarita/defesas.py"
