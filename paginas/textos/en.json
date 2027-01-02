@@ -187,7 +187,7 @@
   "verbeteTexto2": "It has 21 SQL models, 66 data tests and a model that reads the summary of a bill and names its subject. It scored 0.678 micro-F1 on 2025 bills. Searching for the subject name in the text scored 0.291.",
   "verbeteAbrir": "Open the dashboard",
   "cautelaTexto1": "An agent that answers about credit, funds and lawsuits only when it has a measured number. When it does not, it says \"I don't know\".",
-  "cautelaTexto2": "On the questions I kept out of tuning, the first version recognized 3 of the 26 it could not answer. The current one recognized 22. It still does not notice when the number is right and the conclusion is reversed, so it shows the source next to it.",
+  "cautelaTexto2": "On the questions I kept out of tuning, the first version recognized 3 of the 26 it could not answer. The current one recognized 22. It now checks the conclusion too: on answers written after freezing the rule, it blocked 33 of 36 with the right number and a reversed conclusion. When in doubt, it drops the text and shows only what was measured.",
   "cautelaAbrir": "See the results",
   "guardaBancoTexto": "The WHERE that seemed to match 3 rows can match 400 thousand. guarda-banco counts the rows inside the server and blocks the command above the limit, in PostgreSQL, SQL Server and MySQL, wherever it comes from.",
   "paraAnalisar": "To analyze"
